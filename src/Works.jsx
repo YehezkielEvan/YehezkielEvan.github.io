@@ -3,17 +3,14 @@ import { works } from "./data.js";
 import { projects } from "./projects.js";
 import { details } from "./details.js";
 import { irigasi } from "./irigasi.js";
+import { iklim } from "./iklim.js";
 import Viewer from "./Viewer.jsx";
 
-const all = [irigasi, ...projects, ...works];
+const all = [irigasi, iklim, ...projects, ...works];
 
 // Angka dari laporan: rasio Qd/Qp ruas D01-D18 dan pencairan biaya per tahun (Rp miliar).
 const ratio = [1.02, 0.32, 0, 0.25, 0.7, 0.3, 0.24, 0.21, 0.71, 0, 1.48, 1.57, 0.85, 1.38, 1.19, 0.82, 0, 1.08];
 const invest = [1501.35, 1776.59, 892.47];
-// Debit andalan Q80 Jan-Des (m3/s): historis dan median lima model.
-const past = [6.74, 6.01, 5.67, 7.16, 3.22, 2.23, 2.14, 2.46, 4.55, 5.28, 6.21, 7.15];
-const future = [6.48, 5.35, 4.7, 6.42, 3.34, 3.61, 2.94, 3.36, 4.05, 5.3, 5.74, 7.47];
-const line = (values) => values.map((v, i) => `${8 + i * 31.3},${125 - v * 15}`).join(" ");
 
 function Chart({ type }) {
   return (
@@ -25,9 +22,6 @@ function Chart({ type }) {
       {type === "ratio" && <line x1="0" x2="360" y1="63" y2="63" />}
       {type === "invest" && invest.map((v, i) => <rect key={i} className="ok" x={30 + i * 115} y={138 - v * 0.065} width="70" height={v * 0.065} rx="4" />)}
       {type === "invest" && <polyline points="65,95 180,40 295,12" />}
-      {type === "debit" && <polyline className="hist" points={line(past)} />}
-      {type === "debit" && <polyline className="proj" points={line(future)} />}
-      {type === "debit" && [..."JFMAMJJASOND"].map((m, i) => <text key={i} x={8 + i * 31.3} y="138">{m}</text>)}
     </svg>
   );
 }
@@ -52,6 +46,20 @@ function Table({ rows }) {
       <thead><tr>{head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
       <tbody>{body.map((row) => <tr key={row[0]}>{row.map((cell, i) => (i ? <td key={i}>{cell}</td> : <th key={i} scope="row">{cell}</th>))}</tr>)}</tbody>
     </table>
+  );
+}
+
+function Sheets({ items, lang, onOpen }) {
+  return (
+    <div className="sheets">
+      {items.map((item) => (
+        <button key={item.src} onClick={() => onOpen(item)}>
+          <span className="frame"><img src={item.thumb} alt="" loading="lazy" /></span>
+          <strong>{item[lang].title}</strong>
+          <span>{item[lang].caption}</span>
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -108,26 +116,18 @@ export default function Works({ lang, ui }) {
               <div className="detail drawings">
                 <h4>{active[lang].drawings}</h4>
                 <p>{active[lang].hint}</p>
-                {active.gallery.map((group) => (
-                  <div key={group.en}>
-                    <h5>{group[lang]}</h5>
-                    <div className="sheets">
-                      {group.items.map((item) => (
-                        <button key={item.src} onClick={() => setView(sheets.indexOf(item))}>
-                          <span className="frame"><img src={item.thumb} alt="" loading="lazy" /></span>
-                          <strong>{item[lang].title}</strong>
-                          <span>{item[lang].caption}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+                {active.gallery.map((group) => {
+                  const grid = <Sheets items={group.items} lang={lang} onOpen={(item) => setView(sheets.indexOf(item))} />;
+                  return group.fold
+                    ? <details key={group.en} open={group.open}><summary>{group[lang]}</summary>{grid}</details>
+                    : <div key={group.en}><h5>{group[lang]}</h5>{grid}</div>;
+                })}
               </div>
             )}
             {rows.map(([head, body]) => (
               <div className="detail" key={head}>
                 <h4>{head}</h4>
-                {body.table ? <Table rows={body.table} /> : Array.isArray(body) ? <ul>{body.map((item) => <li key={item}>{item}</li>)}</ul> : <p>{body}</p>}
+                {body.table ? <div className="scroll"><Table rows={body.table} /></div> : Array.isArray(body) ? <ul>{body.map((item) => <li key={item}>{item}</li>)}</ul> : <p>{body}</p>}
               </div>
             ))}
             {active.photos?.map((src) => <img key={src} src={src} alt={active[lang].title} />)}

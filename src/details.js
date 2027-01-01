@@ -34,22 +34,6 @@ export const details = {
       ["What would make it viable", "Any one of: revenue up 0.74%, investment down 0.83%, O&M down 6.52%, or 50 years of operation. The project is marginal, and revenue is the most sensitive factor."],
     ],
   },
-  iklim: {
-    id: [
-      ["Tujuan", "Memperkirakan bagaimana perubahan iklim menggeser hujan, evapotranspirasi, dan debit andalan sebuah DAS di Sumatera Barat sampai tahun 2100."],
-      ["Data", "DAS sekitar 94 km², data Stasiun Minangkabau 2001–2021. Rata-rata hujan BMKG 4.316 mm per tahun, sedangkan data satelit 2.933 mm (hanya 68%)."],
-      ["Tahapan", ["Membandingkan hujan BMKG dengan satelit dan menghitung hujan rencana", "Menghitung evapotranspirasi Penman-Monteith dengan pembanding CRU TS", "Mengalibrasi model NRECA dan menghitung debit andalan", "Mengoreksi lima model CMIP6 tiap bulan, lalu memproyeksikan sampai 2100"]],
-      ["Lima model iklim", "MRI-ESM2-0, CESM, AWI-CM-1-1-MR, CNRM-CM6-1, dan ACCESS-CM2, dengan skenario SSP3-7.0. MRI paling kering, AWI paling basah, CNRM dan ACCESS dekat dengan kondisi historis."],
-      ["Keterbatasan", ["Kalibrasi NRECA masih lemah (NSE 0,28 dengan data BMKG)", "Data debit observasi perlu diverifikasi", "Perencanaan sebaiknya memakai rentang beberapa model, bukan satu model"]],
-    ],
-    en: [
-      ["Goal", "Estimate how climate change shifts rainfall, evapotranspiration and dependable flow of a West Sumatra watershed up to 2100."],
-      ["Data", "A watershed of about 94 km², with Minangkabau station records from 2001 to 2021. Mean annual rainfall is 4,316 mm from BMKG but 2,933 mm from satellite data (only 68%)."],
-      ["Workflow", ["Compared BMKG and satellite rainfall and computed design rainfall", "Computed Penman-Monteith evapotranspiration and checked it against CRU TS", "Calibrated the NRECA model and computed dependable flow", "Bias corrected five CMIP6 models by month and projected to 2100"]],
-      ["Five climate models", "MRI-ESM2-0, CESM, AWI-CM-1-1-MR, CNRM-CM6-1 and ACCESS-CM2 under SSP3-7.0. MRI is the driest, AWI the wettest, while CNRM and ACCESS stay close to the historical record."],
-      ["Limitations", ["NRECA calibration is still weak (NSE 0.28 with BMKG data)", "Observed discharge data needs verification", "Planning should use the range of several models, not a single one"]],
-    ],
-  },
   mektan: {
     id: [
       ["Pengambilan sampel", "Pengeboran tangan lalu mengambil sampel terganggu dan tidak terganggu dengan tabung Shelby, yang disegel parafin agar kadar airnya terjaga."],

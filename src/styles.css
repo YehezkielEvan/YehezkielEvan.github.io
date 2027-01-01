@@ -204,3 +204,19 @@ dialog:focus { outline: none; }
 
 /* Kunci gulir halaman selama jendela detail atau gambar terbuka */
 html:has(dialog[open]) { overflow: hidden; }
+
+/* Dua kartu sorotan di atas, sisanya selang-seling */
+@media (min-width: 861px) {
+  .card.featured ~ .card.featured { grid-column: 1 / -1; }
+  .card.featured ~ .card.featured ~ .card:nth-child(n) { grid-column: span 5; }
+  .card.featured ~ .card.featured ~ .card:nth-child(4n+3), .card.featured ~ .card.featured ~ .card:nth-child(4n+2) { grid-column: span 7; }
+  .card.featured ~ .card.featured ~ .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.drawings details { margin-top: 14px; border-top: 1px solid var(--line); }
+.drawings summary { padding: 12px 0; font-weight: 600; font-size: .95rem; cursor: pointer; }
+.drawings summary:hover { color: var(--aqua); }
+.detail .scroll { overflow-x: auto; }
+.sheets .frame { position: relative; width: 100%; overflow: hidden; }
+.modal .sheets .frame img { position: absolute; inset: 0; }
+.detail td { white-space: nowrap; }
+@media (max-width: 560px) { .detail table { font-size: .8rem; } .detail th, .detail td { padding: 6px 3px; } }
