@@ -5,6 +5,7 @@ import Works from "./Works.jsx";
 import Award from "./Award.jsx";
 import Kkn from "./Kkn.jsx";
 import Lab from "./Lab.jsx";
+import Pmk from "./Pmk.jsx";
 import Drum from "./Drum.jsx";
 
 const readLang = () => {
@@ -70,6 +71,8 @@ export default function App() {
         <Kkn lang={lang} />
 
         <Lab lang={lang} />
+
+        <Pmk lang={lang} />
 
         <Drum lang={lang} />
 
