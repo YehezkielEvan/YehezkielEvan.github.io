@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { works } from "./data.js";
 import { projects } from "./projects.js";
+import { details } from "./details.js";
 
 const all = [...projects, ...works];
 
@@ -86,6 +87,12 @@ export default function Works({ lang, ui }) {
                 <figure><Chart type={active.chart} /><figcaption>{active[lang].note}</figcaption></figure>
               </>
             )}
+            {details[active.key]?.[lang].map(([head, body]) => (
+              <div className="detail" key={head}>
+                <h4>{head}</h4>
+                {Array.isArray(body) ? <ul>{body.map((item) => <li key={item}>{item}</li>)}</ul> : <p>{body}</p>}
+              </div>
+            ))}
             {active.photos?.map((src) => <img key={src} src={src} alt={active[lang].title} />)}
             <div className="actions">
               {active.file && <a className="btn primary" href={active.file} target="_blank" rel="noreferrer">{ui.file}</a>}
