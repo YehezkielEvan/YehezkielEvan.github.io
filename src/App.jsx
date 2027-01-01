@@ -3,6 +3,7 @@ import { profile, content } from "./data.js";
 import Streamlines from "./Streamlines.jsx";
 import Works from "./Works.jsx";
 import Award from "./Award.jsx";
+import Kkn from "./Kkn.jsx";
 import Lab from "./Lab.jsx";
 import Drum from "./Drum.jsx";
 
@@ -65,6 +66,8 @@ export default function App() {
         </section>
 
         <Works lang={lang} ui={ui} />
+
+        <Kkn lang={lang} />
 
         <Lab lang={lang} />
 

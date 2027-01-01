@@ -5,9 +5,6 @@
 // Kartu baru muncul di bagian Karya kalau sudah punya foto. Foto pertama jadi sampulnya.
 // Untuk melampirkan PDF karya, isi "file".
 export const works = [
-  { key: "kkn", photos: [], file: "",
-    id: { title: "Media KKN ITB 2026", tag: "Media", org: "Kepala Divisi Media", desc: "Memimpin strategi konten digital untuk meningkatkan interaksi audiens." },
-    en: { title: "KKN ITB 2026 Media", tag: "Media", org: "Head of Media Division", desc: "Led digital content strategy to boost engagement." } },
   { key: "blue", photos: [], file: "",
     id: { title: "Journey Into The Blue", tag: "Media", org: "Kepala Publikasi dan Dokumentasi", desc: "Mengawasi dokumentasi dan publikasi kegiatan proyek." },
     en: { title: "Journey Into The Blue", tag: "Media", org: "Head of Publication and Documentation", desc: "Oversaw documentation and publication of project activities." } },
@@ -53,7 +50,7 @@ export const content = {
     ] },
     orgTitle: "Organisasi dan kepanitiaan",
     org: [
-      { date: "Mei – Okt 2026", role: "Kepala Divisi Media", org: "KKN ITB 2026", point: "Memimpin strategi konten digital untuk meningkatkan interaksi audiens." },
+      { date: "Mei – Okt 2026", role: "Kepala Divisi Media", org: "KKN ITB 2026", point: "Memimpin strategi konten digital, merancang logo H2One, dan mengelola Instagram kelompok." },
       { date: "Mar 2026 – sekarang", role: "Kepala Divisi Intermedia", org: "Persekutuan Mahasiswa Kristen ITB", point: "Memimpin konten digital dan komunikasi organisasi." },
       { date: "Okt 2025 – sekarang", role: "Staf Biro Media Kreatif", org: "HIMASDA-ITB", point: "Mendukung proyek kreatif melalui produksi konten visual dan digital." },
       { date: "Jun 2025 – sekarang", role: "Staf Media Kreatif", org: "Gebrakan Indonesia", point: "Membuat konten multimedia untuk kampanye dan kegiatan organisasi." },
@@ -99,7 +96,7 @@ export const content = {
     ] },
     orgTitle: "Organizations and committees",
     org: [
-      { date: "May – Oct 2026", role: "Head of Media Division", org: "KKN ITB 2026", point: "Led digital content strategy to boost engagement." },
+      { date: "May – Oct 2026", role: "Head of Media Division", org: "KKN ITB 2026", point: "Led digital content strategy, designed the H2One logo and ran the group’s Instagram." },
       { date: "Mar 2026 – present", role: "Head of Intermedia Division", org: "Persekutuan Mahasiswa Kristen ITB", point: "Lead digital content and communications for the organization." },
       { date: "Oct 2025 – present", role: "Creative Media Bureau Staff", org: "HIMASDA-ITB", point: "Support creative projects with visual and digital content production." },
       { date: "Jun 2025 – present", role: "Creative Media Staff", org: "Gebrakan Indonesia", point: "Create multimedia content for campaigns and organizational initiatives." },
