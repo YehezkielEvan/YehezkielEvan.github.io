@@ -5,9 +5,6 @@ import foto from "./photo.js";
 // Tambahkan foto ke public/karya/ lalu tulis namanya di "photos".
 // Untuk melampirkan PDF karya, isi "file". Foto pertama jadi sampul kartu.
 export const works = [
-  { key: "air", art: "contour", photos: [], file: "",
-    id: { title: "Studi Lapangan Air Perdesaan", tag: "Lapangan", org: "Gebrakan Indonesia", desc: "Mengkaji desa untuk mengidentifikasi masalah akses air dan sanitasi, lalu mengusulkan solusi praktis pengelolaan air bagi masyarakat pertanian dengan konsep hidrologi dan hidraulika." },
-    en: { title: "Rural Water Field Study", tag: "Field", org: "Gebrakan Indonesia", desc: "Assessed rural communities to identify water access and sanitation challenges, then proposed practical water management solutions for agricultural communities using hydrology and hydraulics." } },
   { key: "fluida", art: "flow", photos: [], file: "",
     id: { title: "Asisten Mekanika Fluida", tag: "Akademik", org: "ITB", desc: "Memimpin sesi tutorial, membimbing praktikum, dan menilai laporan praktikum mahasiswa." },
     en: { title: "Fluid Mechanics Assistant", tag: "Academic", org: "ITB", desc: "Led tutorials, guided laboratory sessions and graded student lab reports." } },
@@ -30,23 +27,22 @@ export const profile = {
 export const content = {
   id: {
     ui: {
-      tagline: "Merancang cara air mengalir: dari drainase kota sampai air untuk desa.",
+      tagline: "Merancang cara air mengalir: drainase, bangunan air, dan mitigasi banjir.",
       seeWork: "Lihat karya", contact: "Hubungi saya", hello: "Halo, saya",
-      aboutTitle: "Tentang saya", workTitle: "Karya dan dokumentasi", workText: "Kegiatan lapangan, akademik, dan media yang pernah saya kerjakan.",
+      aboutTitle: "Tentang saya", workTitle: "Karya dan dokumentasi", workText: "Kegiatan akademik dan media yang pernah saya kerjakan.",
       all: "Semua", open: "Lihat detail", close: "Tutup", file: "Buka lampiran",
       focus: [["Drainase", "Sistem drainase yang menyalurkan limpasan hujan dengan aman."], ["Bangunan air", "Struktur hidraulik untuk irigasi, pengendalian, dan pemanfaatan air."], ["Mitigasi banjir", "Memahami hidrologi daerah aliran untuk mengurangi risiko banjir."]],
     },
     nav: { work: "Karya", about: "Tentang", experience: "Pengalaman", education: "Pendidikan", org: "Organisasi", skills: "Keahlian", contact: "Kontak" },
     role: "Mahasiswa Teknik dan Pengelolaan Sumber Daya Air, ITB",
     place: "Depok, Jawa Barat",
-    summary: "Saya tertarik pada sistem drainase, bangunan air, dan mitigasi banjir. Saya penerima Dean’s List dengan pengalaman sebagai asisten dosen dan asisten praktikum Mekanika Fluida, serta kajian lapangan air perdesaan bersama Gebrakan Indonesia. Saya siap menerapkan ilmu hidrologi dan hidraulika pada proyek infrastruktur air.",
+    summary: "Saya tertarik pada sistem drainase, bangunan air, dan mitigasi banjir. Saya penerima Dean’s List dengan pengalaman sebagai asisten dosen dan asisten praktikum Mekanika Fluida. Saya siap menerapkan ilmu hidrologi dan hidraulika pada proyek infrastruktur air.",
     emailBtn: "Kirim email",
     seeExp: "Lihat pengalaman",
-    expTitle: "Pengalaman mengajar dan lapangan",
+    expTitle: "Pengalaman mengajar",
     experience: [
       { date: "Agu – Des 2026", role: "Asisten Dosen, Mekanika Fluida", org: "Institut Teknologi Bandung", points: ["Memimpin sesi tutorial dan membantu mahasiswa dalam tugas kuliah."] },
       { date: "Agu – Des 2026", role: "Asisten Praktikum, Mekanika Fluida", org: "Institut Teknologi Bandung", points: ["Membimbing sesi praktikum dan menilai laporan praktikum mahasiswa."] },
-      { date: "Studi lapangan", role: "Pengelolaan Air Perdesaan", org: "Gebrakan Indonesia", points: ["Mengkaji desa untuk mengidentifikasi masalah akses air dan sanitasi.", "Menerapkan konsep hidrologi dan hidraulika untuk mengusulkan solusi praktis pengelolaan air bagi masyarakat pertanian."] },
     ],
     eduTitle: "Pendidikan",
     education: { date: "Jul 2024 – sekarang", degree: "Sarjana Teknik dan Pengelolaan Sumber Daya Air", school: "Institut Teknologi Bandung (ITB)", note: "Dean’s List TPSDA tahun ajaran 2025/2026.", courseLabel: "Mata kuliah relevan", courseGroups: [
@@ -68,7 +64,7 @@ export const content = {
     ],
     skillsTitle: "Keahlian dan bahasa",
     skills: [
-      ["Teknik", ["Analisis hidrologi dan hidroklimatologi", "Hidraulika dan mekanika fluida", "Perencanaan irigasi dan drainase", "Rekayasa sungai dan bangunan air", "Analisis struktur, mekanika tanah, dan pondasi", "Pemetaan dan SIG", "Gambar teknik", "Manajemen proyek dan konstruksi", "Kajian air perdesaan"]],
+      ["Teknik", ["Analisis hidrologi dan hidroklimatologi", "Hidraulika dan mekanika fluida", "Perencanaan irigasi dan drainase", "Rekayasa sungai dan bangunan air", "Analisis struktur, mekanika tanah, dan pondasi", "Pemetaan dan SIG", "Gambar teknik", "Manajemen proyek dan konstruksi"]],
       ["Bahasa", ["Indonesia: penutur asli", "Jepang: JLPT N3", "Inggris: TOEFL ITP 510, CEFR B1 (Mar 2026)"]],
       ["Cara bekerja", ["Komunikasi antarbudaya", "Perencanaan strategis", "Koordinasi logistik", "Media kreatif"]],
       ["Di luar kampus", ["Drummer rutin dalam ibadah gereja"]],
@@ -78,23 +74,22 @@ export const content = {
   },
   en: {
     ui: {
-      tagline: "Designing how water moves: from city drainage to water for villages.",
+      tagline: "Designing how water moves: drainage, hydraulic structures and flood mitigation.",
       seeWork: "See my work", contact: "Get in touch", hello: "Hello, I am",
-      aboutTitle: "About me", workTitle: "Work and documentation", workText: "Field, academic and media work I have done.",
+      aboutTitle: "About me", workTitle: "Work and documentation", workText: "Academic and media work I have done.",
       all: "All", open: "View details", close: "Close", file: "Open attachment",
       focus: [["Drainage", "Drainage systems that carry storm runoff away safely."], ["Hydraulic structures", "Structures for irrigation, control and use of water."], ["Flood mitigation", "Reading catchment hydrology to reduce flood risk."]],
     },
     nav: { work: "Work", about: "About", experience: "Experience", education: "Education", org: "Organizations", skills: "Skills", contact: "Contact" },
     role: "Water Resources Engineering and Management student, ITB",
     place: "Depok, West Java",
-    summary: "I am interested in drainage systems, hydraulic structures and flood mitigation. I am a Dean’s List recipient with experience as a Fluid Mechanics teaching and laboratory assistant, and in rural water field assessments with Gebrakan Indonesia. I am eager to apply hydrology and hydraulics to water infrastructure projects.",
+    summary: "I am interested in drainage systems, hydraulic structures and flood mitigation. I am a Dean’s List recipient with experience as a Fluid Mechanics teaching and laboratory assistant. I am eager to apply hydrology and hydraulics to water infrastructure projects.",
     emailBtn: "Send an email",
     seeExp: "See experience",
-    expTitle: "Teaching and field experience",
+    expTitle: "Teaching experience",
     experience: [
       { date: "Aug – Dec 2026", role: "Teaching Assistant, Fluid Mechanics", org: "Institut Teknologi Bandung", points: ["Led tutorial sessions and supported students with coursework."] },
       { date: "Aug – Dec 2026", role: "Laboratory Assistant, Fluid Mechanics", org: "Institut Teknologi Bandung", points: ["Guided laboratory sessions and graded student lab reports."] },
-      { date: "Field study", role: "Rural Water Management", org: "Gebrakan Indonesia", points: ["Assessed rural communities to identify challenges in water access and sanitation.", "Applied hydrology and hydraulics to propose practical water management solutions for agricultural communities."] },
     ],
     eduTitle: "Education",
     education: { date: "Jul 2024 – present", degree: "Bachelor of Water Resources Engineering and Management", school: "Institut Teknologi Bandung (ITB)", note: "TPSDA Dean’s List, academic year 2025/2026.", courseLabel: "Relevant coursework", courseGroups: [
@@ -116,7 +111,7 @@ export const content = {
     ],
     skillsTitle: "Skills and languages",
     skills: [
-      ["Engineering", ["Hydrological and hydroclimate analysis", "Hydraulics and fluid mechanics", "Irrigation and drainage design", "River engineering and water structures", "Structural analysis, soil mechanics and foundations", "Mapping and GIS", "Technical drawing", "Project and construction management", "Rural water assessment"]],
+      ["Engineering", ["Hydrological and hydroclimate analysis", "Hydraulics and fluid mechanics", "Irrigation and drainage design", "River engineering and water structures", "Structural analysis, soil mechanics and foundations", "Mapping and GIS", "Technical drawing", "Project and construction management"]],
       ["Languages", ["Indonesian: native", "Japanese: JLPT N3", "English: TOEFL ITP 510, CEFR B1 (Mar 2026)"]],
       ["Ways of working", ["Intercultural communication", "Strategic planning", "Logistics coordination", "Creative media"]],
       ["Outside campus", ["Regular drummer for church worship services"]],
