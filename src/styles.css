@@ -228,13 +228,26 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* PMK: teks di samping foto tim, lalu tiga foto sama besar */
 .pmk { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
-.pmk > button { position: relative; grid-column: span 4; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--panel); }
+.pmk > button { position: relative; grid-column: span 6; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--panel); }
 .pmk > .tim { grid-column: span 7; aspect-ratio: 128 / 89; }
 .pmk > button img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .pmk > button:hover img { transform: scale(1.04); }
 .pmk-text { grid-column: span 5; align-self: center; padding-right: 40px; }
 .pmk-text h2 { font-size: clamp(2rem, 3.4vw, 2.7rem); margin-bottom: 14px; }
 .pmk-text ul { list-style: disc; padding-left: 20px; font-weight: 600; }
+
+/* Deretan flyer bergerak dari kanan ke kiri, memudar di kedua ujung */
+#pmk { padding-top: 120px; }
+.flyers { margin-top: 48px; }
+.flyers-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.pill { padding: 6px 16px; font-size: .9rem; border: 1px solid var(--line); border-radius: 99px; background: none; }
+.pill:hover { border-color: var(--aqua); }
+.flyers-window { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+.flyers-track { display: flex; width: max-content; animation: flyers 110s linear infinite; }
+.flyers-track:hover, .flyers-track:focus-within { animation-play-state: paused; }
+.flyers-track button { flex: none; padding: 0; margin-right: 18px; border: 0; border-radius: 14px; overflow: hidden; background: var(--panel); }
+.flyers-track img { display: block; height: 420px; width: auto; }
+@keyframes flyers { to { transform: translateX(-50%); } }
 
 /* Drum: foto utama selebar layar */
 #drum { padding-top: 120px; }
@@ -286,7 +299,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .kkn > .clip video { aspect-ratio: auto; }
   .kkn-text { padding: 14px 0 20px; }
   .pmk { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .pmk > .pmk-text, .pmk > .tim, .pmk > .rekan { grid-column: 1 / -1; padding-right: 0; }
+  .pmk > .pmk-text, .pmk > .tim { grid-column: 1 / -1; padding-right: 0; }
   .pmk > .permainan, .pmk > .kebersamaan { grid-column: auto; aspect-ratio: 4 / 3; }
   .pmk > .kebersamaan img { object-position: 100% 50%; }
   .pmk-text { padding-bottom: 14px; }
@@ -297,6 +310,11 @@ html:has(dialog[open]) { overflow: hidden; }
   .lab > .kelompok { order: 2; grid-row: span 2; aspect-ratio: auto; }
   .lab > .alat, .lab > .ruang { order: 3; aspect-ratio: 5 / 4; }
   .lab .clip figcaption { padding: 40px 12px 12px; font-size: .92rem; }
+  #pmk { padding-top: 80px; }
+  .flyers { margin-top: 32px; }
+  .flyers-track { animation-duration: 90s; }
+  .flyers-track button { margin-right: 12px; }
+  .flyers-track img { height: 320px; }
   #drum { padding-top: 80px; }
   .stage { min-height: 0; display: block; }
   .stage > img { position: static; height: auto; aspect-ratio: 4 / 5; object-position: 78% 50%; }
@@ -310,3 +328,4 @@ html:has(dialog[open]) { overflow: hidden; }
   .strip button { height: 200px; }
 }
 @media (prefers-reduced-motion: reduce) { .tile:hover > img, .pmk > button:hover img, .kkn > button:hover img, .award button:hover img, .lab > button:hover img, .strip button:hover img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .flyers-track { animation: none; } .flyers-window { overflow-x: auto; } }
