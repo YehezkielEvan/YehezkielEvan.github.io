@@ -27,4 +27,9 @@ export const projects = [
       desc: "Penman-Monteith evapotranspiration, dependable flow with the NRECA model, and projections from five CMIP6 climate models (SSP3-7.0) to 2100. Model calibration is still weak, so results are indicative rather than exact.",
       stats: [["5 models", "CMIP6 climate projections to 2100"], ["+37–62%", "dependable flow, June to August"], ["−10–17%", "flow in February to April and September"]],
       note: "Monthly Q80 dependable flow: 2001–2021 record (dashed) and the five-model median for 2022–2100 (solid)." } },
+  { key: "mektan", art: "contour", photos: [],
+    id: { title: "Praktikum Mekanika Tanah", tag: "Praktikum", org: "Laporan kelompok, Mekanika Tanah, 2025",
+      desc: "Pengambilan sampel dengan hand bor dan tabung Shelby, lalu sembilan modul uji: kadar air, berat jenis, berat volume, ukuran butiran, batas Atterberg, konsolidasi, permeabilitas, pemadatan, dan triaksial UU." },
+    en: { title: "Soil mechanics laboratory", tag: "Lab work", org: "Group report, Soil Mechanics, 2025",
+      desc: "Sampling with a hand auger and Shelby tube, followed by nine test modules: water content, specific gravity, unit weight, grain size, Atterberg limits, consolidation, permeability, compaction and UU triaxial." } },
 ];
