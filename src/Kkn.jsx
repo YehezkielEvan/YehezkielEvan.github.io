@@ -16,15 +16,15 @@ const photos = [
 ];
 
 const text = {
-  id: { title: "Air bersih untuk Kiarakoneng", role: "Kepala Divisi Media, Kelompok 2 KKN ITB 2026",
+  id: { title: "Air bersih untuk Kiarakoneng", role: "Ketua Tim Publikasi dan Media, Kelompok 2 KKN ITB 2026",
     body: "Kami mengoptimalkan sistem distribusi air bersih di Dusun Kiarakoneng 1, Desa Talagasari, Subang, dengan membangun:",
     built: ["Bak penampung sentral", "Bendung"],
-    brand: "Saya merancang logo H2One dan mengelola Instagram kelompok.", logo: "Logo H2One", clip: "Mengecat logo di bendung",
+    brand: "Saya memimpin tim publikasi dan media H2One, sekaligus merancang logonya. Lihat hasilnya di", logo: "Logo H2One", clip: "Mengecat logo di bendung",
     zoom: { fit: "Pas layar", in: "Perbesar", out: "Perkecil", prev: "Sebelumnya", next: "Berikutnya", original: "Buka gambar", close: "Tutup" } },
-  en: { title: "Clean water for Kiarakoneng", role: "Head of Media Division, Group 2, KKN ITB 2026 community service",
+  en: { title: "Clean water for Kiarakoneng", role: "Head of Publication and Media, Group 2, KKN ITB 2026 community service",
     body: "We improved the clean water distribution system in Kiarakoneng 1, Talagasari village, Subang, by building:",
     built: ["A central storage tank", "A weir"],
-    brand: "I designed the H2One logo and run the group’s Instagram.", logo: "H2One logo", clip: "Painting logos on the weir",
+    brand: "I led H2One’s publication and media team and designed its logo. See the work at", logo: "H2One logo", clip: "Painting logos on the weir",
     zoom: { fit: "Fit", in: "Zoom in", out: "Zoom out", prev: "Previous", next: "Next", original: "Open image", close: "Close" } },
 };
 

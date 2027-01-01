@@ -50,7 +50,7 @@ export const content = {
     ] },
     orgTitle: "Organisasi dan kepanitiaan",
     org: [
-      { date: "Mei – Okt 2026", role: "Kepala Divisi Media", org: "KKN ITB 2026", point: "Memimpin strategi konten digital, merancang logo H2One, dan mengelola Instagram kelompok." },
+      { date: "Mei – Okt 2026", role: "Ketua Tim Publikasi dan Media", org: "KKN ITB 2026", point: "Memimpin tim publikasi dan media serta strategi konten digital, dan merancang logo H2One." },
       { date: "Mar 2026 – sekarang", role: "Kepala Divisi Intermedia", org: "Persekutuan Mahasiswa Kristen ITB", point: "Memimpin konten digital dan komunikasi organisasi." },
       { date: "Okt 2025 – sekarang", role: "Staf Biro Media Kreatif", org: "HIMASDA-ITB", point: "Mendukung proyek kreatif melalui produksi konten visual dan digital." },
       { date: "Jun 2025 – sekarang", role: "Staf Media Kreatif", org: "Gebrakan Indonesia", point: "Membuat konten multimedia untuk kampanye dan kegiatan organisasi." },
@@ -96,7 +96,7 @@ export const content = {
     ] },
     orgTitle: "Organizations and committees",
     org: [
-      { date: "May – Oct 2026", role: "Head of Media Division", org: "KKN ITB 2026", point: "Led digital content strategy, designed the H2One logo and ran the group’s Instagram." },
+      { date: "May – Oct 2026", role: "Head of Publication and Media", org: "KKN ITB 2026", point: "Led the publication and media team and its digital content strategy, and designed the H2One logo." },
       { date: "Mar 2026 – present", role: "Head of Intermedia Division", org: "Persekutuan Mahasiswa Kristen ITB", point: "Lead digital content and communications for the organization." },
       { date: "Oct 2025 – present", role: "Creative Media Bureau Staff", org: "HIMASDA-ITB", point: "Support creative projects with visual and digital content production." },
       { date: "Jun 2025 – present", role: "Creative Media Staff", org: "Gebrakan Indonesia", point: "Create multimedia content for campaigns and organizational initiatives." },
