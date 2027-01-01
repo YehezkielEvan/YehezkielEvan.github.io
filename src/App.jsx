@@ -113,8 +113,19 @@ export default function App() {
         <div className="wrap">
           <h2>{t.contactTitle}</h2>
           <p>{t.contactText}</p>
-          <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <ul className="reach">
+            {[
+              ["Email", profile.email, `mailto:${profile.email}`],
+              ["WhatsApp", profile.phone, `https://wa.me/${profile.whatsapp}`],
+              ["Instagram", `@${profile.instagram}`, `https://www.instagram.com/${profile.instagram}/`],
+            ].map(([label, value, href]) => (
+              <li key={label}>
+                <a href={href} {...(href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}><span>{label}</span><strong>{value}</strong></a>
+              </li>
+            ))}
+          </ul>
           <p className="links">
+            <a href={`mailto:${profile.campusEmail}`}>{t.campus}</a>
             {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
             {profile.github && <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>}
           </p>

@@ -84,7 +84,13 @@ dialog::backdrop { background: rgba(2, 10, 17, .8); backdrop-filter: blur(4px); 
 footer { margin-top: 140px; padding: 110px 0 44px; text-align: center; background: radial-gradient(700px 380px at 50% 100%, #0f4768, transparent 75%), #061c2b; border-top: 1px solid var(--line); }
 footer h2 { font-size: clamp(2.6rem, 7vw, 5rem); margin-bottom: 20px; }
 footer p { color: var(--muted); max-width: 52ch; margin-inline: auto; }
-.mail { display: inline-block; margin-top: 22px; padding: 14px 28px; border-radius: 99px; background: var(--aqua); color: var(--deep); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; max-width: 100%; }
+.reach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 940px; margin: 40px auto 0; }
+.reach a { display: block; height: 100%; padding: 20px 18px; border: 1px solid rgba(126, 232, 220, .4); border-radius: 18px; background: rgba(4, 21, 33, .5); text-decoration: none; transition: background .2s, color .2s; }
+.reach span { display: block; color: var(--aqua); font-weight: 600; }
+.reach strong { font-size: 1.1rem; overflow-wrap: anywhere; }
+.reach a:hover { background: var(--aqua); color: var(--deep); }
+.reach a:hover span { color: inherit; }
+@media (max-width: 860px) { .reach { grid-template-columns: 1fr; gap: 10px; } }
 .links { display: flex; justify-content: center; gap: 24px; margin-top: 24px; }
 .copy { margin-top: 60px; font-size: .88rem; }
 

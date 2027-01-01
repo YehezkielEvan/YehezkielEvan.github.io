@@ -15,7 +15,11 @@ export const works = [
 export const profile = {
   name: "Yehezkiel Evan Tanditiansah",
   shortName: "Yehezkiel Evan",
-  email: "15824003@mahasiswa.itb.ac.id",
+  email: "yehezkielevan55@gmail.com",
+  campusEmail: "15824003@mahasiswa.itb.ac.id",
+  whatsapp: "6281219487163", // format internasional tanpa + atau 0 di depan
+  phone: "0812-1948-7163",
+  instagram: "kieldesu_",
   linkedin: "", // isi URL, contoh: https://www.linkedin.com/in/nama-kamu
   github: "https://github.com/YehezkielEvan",
   photo: "sampul/depan.webp",
@@ -33,7 +37,7 @@ export const content = {
     role: "Mahasiswa Teknik dan Pengelolaan Sumber Daya Air, ITB",
     place: "Depok, Jawa Barat",
     summary: "Saya tertarik pada sistem drainase, bangunan air, dan mitigasi banjir. Saya penerima Dean’s List dengan pengalaman sebagai asisten dosen dan asisten praktikum Mekanika Fluida. Saya siap menerapkan ilmu hidrologi dan hidraulika pada proyek infrastruktur air.",
-    emailBtn: "Kirim email",
+    campus: "Email kampus",
     seeExp: "Lihat pengalaman",
     expTitle: "Pengalaman mengajar",
     experience: [
@@ -66,7 +70,7 @@ export const content = {
       ["Di luar kampus", ["Drummer rutin dalam ibadah gereja"]],
     ],
     contactTitle: "Mari terhubung",
-    contactText: "Untuk peluang magang, proyek, atau kolaborasi di bidang sumber daya air, silakan hubungi saya lewat email.",
+    contactText: "Untuk peluang magang, proyek, atau kolaborasi di bidang sumber daya air, silakan hubungi saya lewat email, WhatsApp, atau Instagram.",
   },
   en: {
     ui: {
@@ -79,7 +83,7 @@ export const content = {
     role: "Water Resources Engineering and Management student, ITB",
     place: "Depok, West Java",
     summary: "I am interested in drainage systems, hydraulic structures and flood mitigation. I am a Dean’s List recipient with experience as a Fluid Mechanics teaching and laboratory assistant. I am eager to apply hydrology and hydraulics to water infrastructure projects.",
-    emailBtn: "Send an email",
+    campus: "Campus email",
     seeExp: "See experience",
     expTitle: "Teaching experience",
     experience: [
@@ -112,6 +116,6 @@ export const content = {
       ["Outside campus", ["Regular drummer for church worship services"]],
     ],
     contactTitle: "Get in touch",
-    contactText: "For internships, projects or collaboration in water resources, please reach me by email.",
+    contactText: "For internships, projects or collaboration in water resources, please reach me by email, WhatsApp or Instagram.",
   },
 };
