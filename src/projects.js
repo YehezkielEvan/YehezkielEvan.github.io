@@ -32,4 +32,9 @@ export const projects = [
       desc: "Pengambilan sampel dengan hand bor dan tabung Shelby, lalu sembilan modul uji: kadar air, berat jenis, berat volume, ukuran butiran, batas Atterberg, konsolidasi, permeabilitas, pemadatan, dan triaksial UU." },
     en: { title: "Soil mechanics laboratory", tag: "Lab work", org: "Group report, Soil Mechanics, 2025",
       desc: "Sampling with a hand auger and Shelby tube, followed by nine test modules: water content, specific gravity, unit weight, grain size, Atterberg limits, consolidation, permeability, compaction and UU triaxial." } },
+  { key: "hidraulika", art: "waves", photos: [],
+    id: { title: "Praktikum Hidraulika", tag: "Praktikum", org: "Laporan kelompok, Hidraulika, 2026",
+      desc: "Tiga modul percobaan saluran terbuka: aliran melalui ambang tajam dan lebar, pintu sorong dan air loncat, serta aliran berubah lambat laun dengan metode direct step." },
+    en: { title: "Hydraulics laboratory", tag: "Lab work", org: "Group report, Hydraulics, 2026",
+      desc: "Three open channel experiments: flow over sharp and broad crested weirs, sluice gate and hydraulic jump, and gradually varied flow using the direct step method." } },
 ];
