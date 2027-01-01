@@ -1,0 +1,3 @@
+Taruh foto dokumentasi (.jpg/.webp) atau file karya (.pdf) di folder ini,
+lalu daftarkan di src/data.js pada bagian "works" (photos dan file).
+Contoh:  photos: ["karya/kkn-1.jpg", "karya/kkn-2.jpg"], file: "karya/laporan.pdf"
