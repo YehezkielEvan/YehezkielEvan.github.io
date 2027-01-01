@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { profile, content } from "./data.js";
 import Streamlines from "./Streamlines.jsx";
 import Works from "./Works.jsx";
+import Lab from "./Lab.jsx";
 import Drum from "./Drum.jsx";
 
 const readLang = () => {
@@ -62,6 +63,8 @@ export default function App() {
         </section>
 
         <Works lang={lang} ui={ui} />
+
+        <Lab lang={lang} />
 
         <Drum lang={lang} />
 

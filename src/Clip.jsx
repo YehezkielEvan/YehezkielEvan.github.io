@@ -6,7 +6,8 @@ const words = {
 };
 
 // Video berulang tanpa suara yang berputar selama terlihat di layar.
-export default function Clip({ name, label, lang, loud, onLoud }) {
+// "onLoud" hanya diisi untuk video yang punya suara.
+export default function Clip({ dir, name, label, lang, loud = false, onLoud }) {
   const video = useRef(null);
   const wanted = useRef(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [playing, setPlaying] = useState(false);
@@ -35,13 +36,13 @@ export default function Clip({ name, label, lang, loud, onLoud }) {
 
   return (
     <figure className={`clip ${name}`}>
-      <video ref={video} src={`karya/drum/${name}.mp4`} poster={`karya/drum/${name}.webp`} muted loop playsInline preload="none" aria-label={label}
+      <video ref={video} src={`${dir}/${name}.mp4`} poster={`${dir}/${name}.webp`} muted loop playsInline preload="none" aria-label={label}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onClick={toggle} />
       <figcaption>
         <span>{label}</span>
         <span className="clip-buttons">
           <button onClick={toggle}>{playing ? t.pause : t.play}</button>
-          <button onClick={sound} aria-pressed={loud}>{loud ? t.off : t.on}</button>
+          {onLoud && <button onClick={sound} aria-pressed={loud}>{loud ? t.off : t.on}</button>}
         </span>
       </figcaption>
     </figure>

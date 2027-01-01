@@ -5,9 +5,6 @@
 // Kartu baru muncul di bagian Karya kalau sudah punya foto. Foto pertama jadi sampulnya.
 // Untuk melampirkan PDF karya, isi "file".
 export const works = [
-  { key: "fluida", photos: [], file: "",
-    id: { title: "Asisten Mekanika Fluida", tag: "Akademik", org: "ITB", desc: "Memimpin sesi tutorial, membimbing praktikum, dan menilai laporan praktikum mahasiswa." },
-    en: { title: "Fluid Mechanics Assistant", tag: "Academic", org: "ITB", desc: "Led tutorials, guided laboratory sessions and graded student lab reports." } },
   { key: "kkn", photos: [], file: "",
     id: { title: "Media KKN ITB 2026", tag: "Media", org: "Kepala Divisi Media", desc: "Memimpin strategi konten digital untuk meningkatkan interaksi audiens." },
     en: { title: "KKN ITB 2026 Media", tag: "Media", org: "Head of Media Division", desc: "Led digital content strategy to boost engagement." } },

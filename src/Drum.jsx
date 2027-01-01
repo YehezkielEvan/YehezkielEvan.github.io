@@ -48,7 +48,7 @@ export default function Drum({ lang }) {
       </div>
       <div className="wrap clips">
         {clips.map((c) => (
-          <Clip key={c.key} name={c.key} label={c[lang]} lang={lang} loud={loud === c.key} onLoud={(on) => setLoud(on ? c.key : null)} />
+          <Clip key={c.key} dir="karya/drum" name={c.key} label={c[lang]} lang={lang} loud={loud === c.key} onLoud={(on) => setLoud(on ? c.key : null)} />
         ))}
       </div>
       <div className="wrap strip">
