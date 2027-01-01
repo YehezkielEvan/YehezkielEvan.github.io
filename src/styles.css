@@ -128,3 +128,24 @@ footer p { color: var(--muted); max-width: 52ch; margin-inline: auto; }
 .course-label { color: var(--text); font-size: 1.15rem; margin-top: 28px; }
 .course-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 4px 32px; }
 .card:last-child:nth-child(4n+3) { grid-column: 1 / -1; }
+/* Sorotan tugas besar */
+.card.ratio { background: linear-gradient(150deg, #10324f, #071b2c); }
+.card.invest { background: linear-gradient(150deg, #0c4650, #06202b); }
+.chart { display: block; width: 100%; height: auto; }
+.card .chart { position: absolute; inset: 20px 26px auto; width: calc(100% - 52px); height: 36%; }
+.chart .ok { fill: var(--aqua); }
+.chart .bad { fill: #f2a65a; }
+.chart line { stroke: var(--text); stroke-width: 1; stroke-dasharray: 4 4; }
+.chart polyline { fill: none; stroke: var(--text); stroke-width: 2.5; }
+.card:last-child:nth-child(4n+1) { grid-column: 1 / -1; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
+.stats strong { display: block; font: 700 1.5rem/1.2 var(--display); color: var(--aqua); }
+.stats span { color: var(--muted); font-size: .9rem; }
+.modal figure { margin: 0 0 16px; }
+.modal figcaption { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+@media (max-width: 860px) { .card.ratio, .card.invest { height: 340px; } .card .chart { height: 28%; } }
+.card.debit { background: linear-gradient(150deg, #123a63, #081a30); }
+.chart polyline.hist { stroke: var(--muted); stroke-dasharray: 6 5; }
+.chart polyline.proj { stroke: var(--aqua); stroke-width: 3.5; }
+.chart text { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+@media (max-width: 860px) { .card.debit { height: 340px; } }
