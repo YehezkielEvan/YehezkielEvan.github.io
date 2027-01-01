@@ -92,8 +92,12 @@ export default function App() {
             <p className="org">{t.education.school}</p>
             <p className="date">{t.education.date}</p>
             <p>{t.education.note}</p>
-            <h4>{t.education.courseLabel}</h4>
-            <ul className="chips">{t.education.courses.map((c) => <li key={c}>{c}</li>)}</ul>
+            <h4 className="course-label">{t.education.courseLabel}</h4>
+            <div className="course-groups">
+              {(t.education.courseGroups || []).map(([title, items]) => (
+                <div key={title}><h4>{title}</h4><ul className="chips">{items.map((c) => <li key={c}>{c}</li>)}</ul></div>
+              ))}
+            </div>
           </div>
           <div className="panel">
             <h2>{t.skillsTitle}</h2>
