@@ -1,5 +1,4 @@
 // Semua isi website ada di file ini. Ubah teks di sini, lalu commit & push.
-import foto from "./photo.js";
 
 // KARYA & DOKUMENTASI
 // Tambahkan foto ke public/karya/ lalu tulis namanya di "photos".
@@ -21,7 +20,7 @@ export const profile = {
   email: "15824003@mahasiswa.itb.ac.id",
   linkedin: "", // isi URL, contoh: https://www.linkedin.com/in/nama-kamu
   github: "https://github.com/YehezkielEvan",
-  photo: foto,
+  photo: "foto.webp",
 };
 
 export const content = {
