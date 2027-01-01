@@ -141,8 +141,7 @@ const details = {
 
 export const iklim = {
   key: "iklim",
-  featured: true,
-  cover: "karya/iklim/sampul.webp",
+  cover: "sampul/iklim.webp",
   gallery,
   details,
   id: {

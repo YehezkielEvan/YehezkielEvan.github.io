@@ -150,8 +150,7 @@ const details = {
 
 export const irigasi = {
   key: "irigasi",
-  featured: true,
-  cover: "karya/irigasi/sampul.webp",
+  cover: "sampul/irigasi.webp",
   gallery,
   details,
   id: {

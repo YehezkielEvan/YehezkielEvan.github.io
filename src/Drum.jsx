@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Viewer from "./Viewer.jsx";
 
-// Kolase pelayanan drum. Urutan di sini sama dengan letaknya di kolase (lihat .collage di styles.css).
+// Bagian drum: satu foto utama selebar layar dan tiga foto pendukung. Sisanya ada di penampil foto.
 const photo = (file, id, en) => ({
   src: `karya/drum/${file}.webp`,
   thumb: `karya/drum/${file}-kecil.webp`,
@@ -20,9 +20,9 @@ const photos = [
 ];
 
 const text = {
-  id: { title: "Drum dan pelayanan", lead: "Di luar kuliah, saya melayani sebagai pemain drum bersama tim musik gereja.",
+  id: { title: "Drum dan pelayanan", lead: "Di luar kuliah, saya melayani sebagai pemain drum bersama tim musik gereja.", all: `Lihat ${photos.length} foto`,
     zoom: { fit: "Pas layar", in: "Perbesar", out: "Perkecil", prev: "Sebelumnya", next: "Berikutnya", original: "Buka gambar", close: "Tutup" } },
-  en: { title: "Drums and ministry", lead: "Outside of class, I serve as a drummer with a church music team.",
+  en: { title: "Drums and ministry", lead: "Outside of class, I serve as a drummer with a church music team.", all: `View ${photos.length} photos`,
     zoom: { fit: "Fit", in: "Zoom in", out: "Zoom out", prev: "Previous", next: "Next", original: "Open image", close: "Close" } },
 };
 
@@ -30,14 +30,24 @@ export default function Drum({ lang }) {
   const [view, setView] = useState(null);
   const t = text[lang];
   return (
-    <section id="drum" className="wrap">
-      <div className="head"><div><h2>{t.title}</h2><p className="lead">{t.lead}</p></div></div>
-      <div className="collage">
-        {photos.map((p, i) => (
-          <button key={p.key} className={p.key} onClick={() => setView(i)} aria-label={`${p[lang].title}: ${p[lang].caption}`}>
-            <img src={p.thumb} alt="" loading="lazy" />
-          </button>
-        ))}
+    <section id="drum">
+      <div className="stage">
+        <img src="sampul/drum.webp" alt={photos[0][lang].title} loading="lazy" />
+        <div className="wrap">
+          <h2>{t.title}</h2>
+          <p>{t.lead}</p>
+          <button className="btn" onClick={() => setView(0)}>{t.all}</button>
+        </div>
+      </div>
+      <div className="wrap strip">
+        {["band", "tim-natal", "balik-drum"].map((key) => {
+          const i = photos.findIndex((p) => p.key === key), p = photos[i];
+          return (
+            <button key={key} className={key} onClick={() => setView(i)} aria-label={`${p[lang].title}: ${p[lang].caption}`}>
+              <img src={p.thumb} alt="" loading="lazy" />
+            </button>
+          );
+        })}
       </div>
       {view !== null && <Viewer items={photos} index={view} lang={lang} labels={t.zoom} onIndex={setView} onClose={() => setView(null)} />}
     </section>

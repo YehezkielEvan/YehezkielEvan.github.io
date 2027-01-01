@@ -1,6 +1,6 @@
 // Ringkasan tugas besar. Hanya sorotan, laporan lengkap tidak diunggah.
 export const projects = [
-  { key: "drainase", chart: "ratio",
+  { key: "drainase", chart: "ratio", cover: "sampul/drainase.webp",
     id: { title: "Drainase kawasan RSU Harapan Keluarga", tag: "Tugas besar", org: "Tugas kelompok, Rekayasa Drainase, 2026",
       desc: "Evaluasi dan perancangan ulang saluran di Cipacing, Sumedang: survei lapangan, analisis hidrologi dari data hujan 25 tahun, metode Rasional dan Manning, serta pemodelan SWMM.",
       stats: [["13,2 ha", "luas daerah layanan"], ["12 dari 18", "ruas eksisting kurang kapasitas"], ["6 → 0", "titik banjir di model SWMM, hujan 5 tahunan"]],
@@ -18,12 +18,12 @@ export const projects = [
       desc: "Terms of reference, WBS, cost estimate, schedule and S-curve, plus NPV, IRR and BCR analysis based on a JICA (2011) study. Not feasible under base assumptions, by a very narrow margin.",
       stats: [["Rp4.17 T", "total investment"], ["36 months", "construction period"], ["9.90%", "IRR, just below the 10% MARR"]],
       note: "Investment disbursement over three years: 36%, 78.6%, then 100% cumulative." } },
-  { key: "mektan", art: "contour", photos: [],
+  { key: "mektan", cover: "sampul/mektan.webp",
     id: { title: "Praktikum Mekanika Tanah", tag: "Praktikum", org: "Laporan kelompok, Mekanika Tanah, 2025",
       desc: "Pengambilan sampel dengan hand bor dan tabung Shelby, lalu sembilan modul uji: kadar air, berat jenis, berat volume, ukuran butiran, batas Atterberg, konsolidasi, permeabilitas, pemadatan, dan triaksial UU." },
     en: { title: "Soil mechanics laboratory", tag: "Lab work", org: "Group report, Soil Mechanics, 2025",
       desc: "Sampling with a hand auger and Shelby tube, followed by nine test modules: water content, specific gravity, unit weight, grain size, Atterberg limits, consolidation, permeability, compaction and UU triaxial." } },
-  { key: "hidraulika", art: "waves", photos: [],
+  { key: "hidraulika", cover: "sampul/hidraulika.webp",
     id: { title: "Praktikum Hidraulika", tag: "Praktikum", org: "Laporan kelompok, Hidraulika, 2026",
       desc: "Tiga modul percobaan saluran terbuka: aliran melalui ambang tajam dan lebar, pintu sorong dan air loncat, serta aliran berubah lambat laun dengan metode direct step." },
     en: { title: "Hydraulics laboratory", tag: "Lab work", org: "Group report, Hydraulics, 2026",

@@ -2,15 +2,16 @@
 
 // KARYA & DOKUMENTASI
 // Tambahkan foto ke public/karya/ lalu tulis namanya di "photos".
-// Untuk melampirkan PDF karya, isi "file". Foto pertama jadi sampul kartu.
+// Kartu baru muncul di bagian Karya kalau sudah punya foto. Foto pertama jadi sampulnya.
+// Untuk melampirkan PDF karya, isi "file".
 export const works = [
-  { key: "fluida", art: "flow", photos: [], file: "",
+  { key: "fluida", photos: [], file: "",
     id: { title: "Asisten Mekanika Fluida", tag: "Akademik", org: "ITB", desc: "Memimpin sesi tutorial, membimbing praktikum, dan menilai laporan praktikum mahasiswa." },
     en: { title: "Fluid Mechanics Assistant", tag: "Academic", org: "ITB", desc: "Led tutorials, guided laboratory sessions and graded student lab reports." } },
-  { key: "kkn", art: "rings", photos: [], file: "",
+  { key: "kkn", photos: [], file: "",
     id: { title: "Media KKN ITB 2026", tag: "Media", org: "Kepala Divisi Media", desc: "Memimpin strategi konten digital untuk meningkatkan interaksi audiens." },
     en: { title: "KKN ITB 2026 Media", tag: "Media", org: "Head of Media Division", desc: "Led digital content strategy to boost engagement." } },
-  { key: "blue", art: "waves", photos: [], file: "",
+  { key: "blue", photos: [], file: "",
     id: { title: "Journey Into The Blue", tag: "Media", org: "Kepala Publikasi dan Dokumentasi", desc: "Mengawasi dokumentasi dan publikasi kegiatan proyek." },
     en: { title: "Journey Into The Blue", tag: "Media", org: "Head of Publication and Documentation", desc: "Oversaw documentation and publication of project activities." } },
 ];
@@ -20,7 +21,7 @@ export const profile = {
   email: "15824003@mahasiswa.itb.ac.id",
   linkedin: "", // isi URL, contoh: https://www.linkedin.com/in/nama-kamu
   github: "https://github.com/YehezkielEvan",
-  photo: "foto.webp",
+  photo: "sampul/depan.webp",
 };
 
 export const content = {
@@ -28,11 +29,10 @@ export const content = {
     ui: {
       tagline: "Merancang cara air mengalir: drainase, bangunan air, dan mitigasi banjir.",
       seeWork: "Lihat karya", contact: "Hubungi saya", hello: "Halo, saya",
-      aboutTitle: "Tentang saya", workTitle: "Karya dan dokumentasi", workText: "Kegiatan akademik dan media yang pernah saya kerjakan.",
-      all: "Semua", open: "Lihat detail", close: "Tutup", file: "Buka lampiran",
-      focus: [["Drainase", "Sistem drainase yang menyalurkan limpasan hujan dengan aman."], ["Bangunan air", "Struktur hidraulik untuk irigasi, pengendalian, dan pemanfaatan air."], ["Mitigasi banjir", "Memahami hidrologi daerah aliran untuk mengurangi risiko banjir."]],
+      aboutTitle: "Tentang saya", workTitle: "Karya", workText: "Ketuk gambar untuk melihat detail, gambar teknis, dan hasilnya.",
+      open: "Lihat detail", close: "Tutup", file: "Buka lampiran",
     },
-    nav: { work: "Karya", about: "Tentang", experience: "Pengalaman", education: "Pendidikan", org: "Organisasi", skills: "Keahlian", contact: "Kontak" },
+    nav: { drum: "Drum", work: "Karya", about: "Tentang", experience: "Pengalaman", education: "Pendidikan", org: "Organisasi", skills: "Keahlian", contact: "Kontak" },
     role: "Mahasiswa Teknik dan Pengelolaan Sumber Daya Air, ITB",
     place: "Depok, Jawa Barat",
     summary: "Saya tertarik pada sistem drainase, bangunan air, dan mitigasi banjir. Saya penerima Dean’s List dengan pengalaman sebagai asisten dosen dan asisten praktikum Mekanika Fluida. Saya siap menerapkan ilmu hidrologi dan hidraulika pada proyek infrastruktur air.",
@@ -75,11 +75,10 @@ export const content = {
     ui: {
       tagline: "Designing how water moves: drainage, hydraulic structures and flood mitigation.",
       seeWork: "See my work", contact: "Get in touch", hello: "Hello, I am",
-      aboutTitle: "About me", workTitle: "Work and documentation", workText: "Academic and media work I have done.",
-      all: "All", open: "View details", close: "Close", file: "Open attachment",
-      focus: [["Drainage", "Drainage systems that carry storm runoff away safely."], ["Hydraulic structures", "Structures for irrigation, control and use of water."], ["Flood mitigation", "Reading catchment hydrology to reduce flood risk."]],
+      aboutTitle: "About me", workTitle: "Work", workText: "Tap an image for details, drawings and results.",
+      open: "View details", close: "Close", file: "Open attachment",
     },
-    nav: { work: "Work", about: "About", experience: "Experience", education: "Education", org: "Organizations", skills: "Skills", contact: "Contact" },
+    nav: { drum: "Drums", work: "Work", about: "About", experience: "Experience", education: "Education", org: "Organizations", skills: "Skills", contact: "Contact" },
     role: "Water Resources Engineering and Management student, ITB",
     place: "Depok, West Java",
     summary: "I am interested in drainage systems, hydraulic structures and flood mitigation. I am a Dean’s List recipient with experience as a Fluid Mechanics teaching and laboratory assistant. I am eager to apply hydrology and hydraulics to water infrastructure projects.",

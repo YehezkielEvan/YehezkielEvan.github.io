@@ -29,7 +29,7 @@ export default function App() {
       <header className="top">
         <a className="brand" href="#home">{profile.shortName}</a>
         <nav>
-          {["about", "work", "experience", "contact"].map((k) => <a key={k} href={`#${k}`}>{t.nav[k]}</a>)}
+          {["about", "work", "drum", "experience", "contact"].map((k) => <a key={k} href={`#${k}`}>{t.nav[k]}</a>)}
         </nav>
         <div className="lang" role="group" aria-label="Language">
           {["id", "en"].map((l) => <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
@@ -50,23 +50,20 @@ export default function App() {
                 <a className="btn" href="#contact">{ui.contact}</a>
               </div>
             </div>
-            <div className="portrait" ref={pillar}>
-              <img src={profile.photo} alt={profile.name} />
-            </div>
+          </div>
+          <div className="portrait" ref={pillar}>
+            <img src={profile.photo} alt={profile.name} />
           </div>
         </section>
 
         <section id="about" className="wrap about">
-          <div>
-            <h2>{ui.aboutTitle}</h2>
-            <p className="big">{t.summary}</p>
-          </div>
-          <ul className="focus">
-            {ui.focus.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
-          </ul>
+          <h2>{ui.aboutTitle}</h2>
+          <p className="big">{t.summary}</p>
         </section>
 
         <Works lang={lang} ui={ui} />
+
+        <Drum lang={lang} />
 
         <section id="experience" className="wrap">
           <div className="head">
@@ -87,28 +84,24 @@ export default function App() {
         </section>
 
         <section id="education" className="wrap edu">
-          <div className="panel">
+          <div>
             <h2>{t.eduTitle}</h2>
             <h3>{t.education.degree}</h3>
             <p className="org">{t.education.school}</p>
             <p className="date">{t.education.date}</p>
             <p>{t.education.note}</p>
             <h4 className="course-label">{t.education.courseLabel}</h4>
-            <div className="course-groups">
-              {(t.education.courseGroups || []).map(([title, items]) => (
-                <div key={title}><h4>{title}</h4><ul className="chips">{items.map((c) => <li key={c}>{c}</li>)}</ul></div>
-              ))}
-            </div>
+            {(t.education.courseGroups || []).map(([title, items]) => (
+              <details key={title}><summary>{title}</summary><p>{items.join(", ")}</p></details>
+            ))}
           </div>
-          <div className="panel">
+          <div>
             <h2>{t.skillsTitle}</h2>
             {t.skills.map(([title, items]) => (
-              <div key={title}><h4>{title}</h4><ul className="chips">{items.map((i) => <li key={i}>{i}</li>)}</ul></div>
+              <details key={title} open={title === t.skills[1][0]}><summary>{title}</summary><ul>{items.map((i) => <li key={i}>{i}</li>)}</ul></details>
             ))}
           </div>
         </section>
-
-        <Drum lang={lang} />
       </main>
 
       <footer id="contact">

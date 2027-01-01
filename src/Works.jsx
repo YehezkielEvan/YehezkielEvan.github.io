@@ -6,7 +6,8 @@ import { irigasi } from "./irigasi.js";
 import { iklim } from "./iklim.js";
 import Viewer from "./Viewer.jsx";
 
-const all = [irigasi, iklim, ...projects, ...works];
+// Kartu tanpa gambar tidak ditampilkan di sini (isinya sudah ada di Pengalaman).
+const all = [irigasi, iklim, ...projects, ...works].filter((w) => w.cover || w.chart || w.photos?.length);
 
 // Angka dari laporan: rasio Qd/Qp ruas D01-D18 dan pencairan biaya per tahun (Rp miliar).
 const ratio = [1.02, 0.32, 0, 0.25, 0.7, 0.3, 0.24, 0.21, 0.71, 0, 1.48, 1.57, 0.85, 1.38, 1.19, 0.82, 0, 1.08];
@@ -22,19 +23,6 @@ function Chart({ type }) {
       {type === "ratio" && <line x1="0" x2="360" y1="63" y2="63" />}
       {type === "invest" && invest.map((v, i) => <rect key={i} className="ok" x={30 + i * 115} y={138 - v * 0.065} width="70" height={v * 0.065} rx="4" />)}
       {type === "invest" && <polyline points="65,95 180,40 295,12" />}
-    </svg>
-  );
-}
-
-// Sampul bawaan, dipakai selama kartu belum punya foto.
-function Art({ type }) {
-  const n = Array.from({ length: 11 }, (_, i) => i);
-  return (
-    <svg className="art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      {type === "contour" && n.map((i) => <path key={i} d={`M-20 ${40 + i * 24} C 80 ${-10 + i * 30}, 170 ${120 + i * 14}, 260 ${50 + i * 22} S 380 ${30 + i * 26}, 430 ${70 + i * 18}`} />)}
-      {type === "flow" && n.map((i) => { const y = 20 + i * 22, b = (y - 130) * 0.2 + (y < 130 ? -46 : 46) * Math.max(0, 1 - Math.abs(y - 130) / 150); return <path key={i} d={`M-10 ${y} C 100 ${y}, 120 ${y + b}, 200 ${y + b} S 300 ${y}, 410 ${y}`} />; })}
-      {type === "rings" && n.map((i) => <circle key={i} cx="290" cy="90" r={14 + i * 26} />)}
-      {type === "waves" && n.map((i) => <path key={i} d={`M-10 ${30 + i * 22} q 52 -26 104 0 t 104 0 t 104 0 t 104 0`} />)}
     </svg>
   );
 }
@@ -64,14 +52,10 @@ function Sheets({ items, lang, onOpen }) {
 }
 
 export default function Works({ lang, ui }) {
-  const [filter, setFilter] = useState("*");
   const [active, setActive] = useState(null);
   const dialog = useRef(null);
   const [view, setView] = useState(null);
-  const tags = [...new Set(all.map((w) => w[lang].tag))];
-  const shown = all.filter((w) => filter === "*" || w[lang].tag === filter);
 
-  useEffect(() => setFilter("*"), [lang]);
   useEffect(() => {
     if (!active || dialog.current.open) return;
     dialog.current.showModal();
@@ -84,20 +68,12 @@ export default function Works({ lang, ui }) {
 
   return (
     <section id="work" className="wrap">
-      <div className="head">
-        <div><h2>{ui.workTitle}</h2><p className="lead">{ui.workText}</p></div>
-        <div className="filters">
-          {["*", ...tags].map((t) => (
-            <button key={t} aria-pressed={filter === t} onClick={() => setFilter(t)}>{t === "*" ? ui.all : t}</button>
-          ))}
-        </div>
-      </div>
-      <div className="grid">
-        {shown.map((w) => (
-          <button className={`card ${w.featured ? "featured" : w.art || w.chart}`} key={w.key} onClick={() => setActive(w)} aria-label={`${ui.open}: ${w[lang].title}`}>
-            {w.cover ? <img className="cover" src={w.cover} alt="" /> : w.chart ? <Chart type={w.chart} /> : w.photos[0] ? <img src={w.photos[0]} alt="" loading="lazy" /> : <Art type={w.art} />}
-            <span className="card-text">
-              <span className="tag">{w[lang].tag}</span>
+      <div className="head"><div><h2>{ui.workTitle}</h2><p className="lead">{ui.workText}</p></div></div>
+      <div className="mosaic">
+        {all.map((w) => (
+          <button className={`tile ${w.key}`} key={w.key} onClick={() => setActive(w)} aria-label={`${ui.open}: ${w[lang].title}`}>
+            {w.cover || w.photos?.[0] ? <img src={w.cover ?? w.photos[0]} alt="" loading="lazy" /> : <Chart type={w.chart} />}
+            <span className="tile-text">
               <strong>{w[lang].title}</strong>
               <span>{w[lang].org}</span>
             </span>
