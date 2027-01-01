@@ -1,7 +1,8 @@
 import { useState } from "react";
 import Viewer from "./Viewer.jsx";
+import Clip from "./Clip.jsx";
 
-// Bagian drum: satu foto utama selebar layar dan tiga foto pendukung. Sisanya ada di penampil foto.
+// Bagian drum: satu foto utama selebar layar, dua video, dan dua foto pendukung. Sisanya ada di penampil foto.
 const photo = (file, id, en) => ({
   src: `karya/drum/${file}.webp`,
   thumb: `karya/drum/${file}-kecil.webp`,
@@ -19,6 +20,11 @@ const photos = [
   photo("tim-awal-tahun", ["Tim awal tahun", "Pelayanan di awal tahun"], ["New Year team", "Serving at the start of the year"]),
 ];
 
+const clips = [
+  { key: "video-drum", id: "Bermain drum saat ibadah", en: "Drumming during a service" },
+  { key: "video-band", id: "Bersama tim musik", en: "With the music team" },
+];
+
 const text = {
   id: { title: "Drum dan pelayanan", lead: "Di luar kuliah, saya melayani sebagai pemain drum bersama tim musik gereja.", all: `Lihat ${photos.length} foto`,
     zoom: { fit: "Pas layar", in: "Perbesar", out: "Perkecil", prev: "Sebelumnya", next: "Berikutnya", original: "Buka gambar", close: "Tutup" } },
@@ -27,6 +33,7 @@ const text = {
 };
 
 export default function Drum({ lang }) {
+  const [loud, setLoud] = useState(null); // hanya satu video yang bersuara
   const [view, setView] = useState(null);
   const t = text[lang];
   return (
@@ -39,8 +46,13 @@ export default function Drum({ lang }) {
           <button className="btn" onClick={() => setView(0)}>{t.all}</button>
         </div>
       </div>
+      <div className="wrap clips">
+        {clips.map((c) => (
+          <Clip key={c.key} name={c.key} label={c[lang]} lang={lang} loud={loud === c.key} onLoud={(on) => setLoud(on ? c.key : null)} />
+        ))}
+      </div>
       <div className="wrap strip">
-        {["band", "tim-natal", "balik-drum"].map((key) => {
+        {["band", "tim-natal"].map((key) => {
           const i = photos.findIndex((p) => p.key === key), p = photos[i];
           return (
             <button key={key} className={key} onClick={() => setView(i)} aria-label={`${p[lang].title}: ${p[lang].caption}`}>

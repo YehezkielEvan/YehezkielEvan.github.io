@@ -190,7 +190,16 @@ html:has(dialog[open]) { overflow: hidden; }
 .stage .wrap { position: relative; z-index: 2; width: 100%; }
 .stage h2 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 9ch; }
 .stage p { max-width: 30ch; margin: 18px 0 24px; font-size: 1.1rem; }
-.strip { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; margin-top: 14px; }
+.clips { display: grid; grid-template-columns: 5fr 2fr; gap: 14px; margin-top: 14px; }
+.clip { position: relative; height: 430px; margin: 0; border-radius: 18px; overflow: hidden; background: var(--panel); }
+.clip video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.clip.video-band video { object-position: 50% 70%; }
+.clip figcaption { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 50px 18px 16px; font-weight: 600; background: linear-gradient(transparent, rgba(3, 16, 26, .85) 70%); pointer-events: none; }
+.clip-buttons { display: flex; gap: 8px; pointer-events: auto; }
+.clip button { padding: 6px 14px; font-size: .88rem; border: 1px solid rgba(232, 244, 246, .35); border-radius: 99px; background: rgba(4, 21, 33, .7); }
+.clip button:hover { border-color: var(--aqua); }
+.clip button[aria-pressed="true"] { background: var(--aqua); border-color: var(--aqua); color: var(--deep); }
+.strip { display: grid; grid-template-columns: 5fr 2fr; gap: 14px; margin-top: 14px; }
 .strip button { position: relative; height: 270px; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--panel); }
 .strip img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
 .strip .tim-natal img { object-position: 50% 78%; }
@@ -218,8 +227,11 @@ html:has(dialog[open]) { overflow: hidden; }
   .stage > img { position: static; height: auto; aspect-ratio: 4 / 5; object-position: 78% 50%; }
   .stage::before { background: linear-gradient(transparent 30%, var(--deep) 74%); }
   .stage .wrap { margin-top: -170px; }
-  .strip { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+  .clips { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
+  .clip { height: auto; }
+  .clip.video-drum video { aspect-ratio: 4 / 3; object-position: 30% 50%; }
+  .clip.video-band video { aspect-ratio: 4 / 5; }
+  .strip { grid-template-columns: 3fr 2fr; gap: 10px; margin-top: 10px; }
   .strip button { height: 200px; }
-  .strip .band { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .tile:hover > img, .strip button:hover img { transform: none; } }
