@@ -123,3 +123,7 @@ footer p { color: var(--muted); max-width: 52ch; margin-inline: auto; }
   .timeline li > div { padding: 2px 0 30px 24px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+/* Mata kuliah per kelompok */
+.edu { grid-template-columns: 1fr; }
+.course-label { color: var(--text); font-size: 1.15rem; margin-top: 28px; }
+.course-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 4px 32px; }
