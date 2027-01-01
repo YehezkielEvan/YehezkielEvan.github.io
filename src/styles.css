@@ -149,3 +149,11 @@ footer p { color: var(--muted); max-width: 52ch; margin-inline: auto; }
 .chart polyline.proj { stroke: var(--aqua); stroke-width: 3.5; }
 .chart text { fill: var(--muted); font-size: 11px; text-anchor: middle; }
 @media (max-width: 860px) { .card.debit { height: 340px; } }
+/* Rincian di jendela karya */
+dialog { width: min(760px, calc(100% - 32px)); }
+.detail { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 16px; }
+.detail h4 { margin: 0 0 6px; color: var(--aqua); font-size: 1.05rem; }
+.detail p { margin: 0; }
+.detail ul { margin: 0; padding-left: 18px; list-style: disc; }
+.detail li { margin-bottom: 4px; }
+.modal .actions { position: sticky; bottom: 0; margin: 22px -32px -32px; padding: 14px 32px; background: var(--panel); border-top: 1px solid var(--line); }
