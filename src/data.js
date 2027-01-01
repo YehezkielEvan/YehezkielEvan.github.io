@@ -49,7 +49,12 @@ export const content = {
       { date: "Studi lapangan", role: "Pengelolaan Air Perdesaan", org: "Gebrakan Indonesia", points: ["Mengkaji desa untuk mengidentifikasi masalah akses air dan sanitasi.", "Menerapkan konsep hidrologi dan hidraulika untuk mengusulkan solusi praktis pengelolaan air bagi masyarakat pertanian."] },
     ],
     eduTitle: "Pendidikan",
-    education: { date: "Jul 2024 – sekarang", degree: "Sarjana Teknik dan Pengelolaan Sumber Daya Air", school: "Institut Teknologi Bandung (ITB)", note: "Dean’s List TPSDA tahun ajaran 2025/2026.", courseLabel: "Mata kuliah relevan", courses: ["Hidrologi", "Hidraulika", "Rekayasa Drainase", "Bangunan Air", "Rekayasa Pelabuhan", "Rekayasa Irigasi", "Rekayasa Bahan Konstruksi"] },
+    education: { date: "Jul 2024 – sekarang", degree: "Sarjana Teknik dan Pengelolaan Sumber Daya Air", school: "Institut Teknologi Bandung (ITB)", note: "Dean’s List TPSDA tahun ajaran 2025/2026.", courseLabel: "Mata kuliah relevan", courseGroups: [
+      ["Hidrologi dan lingkungan air", ["Hidrologi", "Rekayasa Hidrologi", "Hidroklimatologi", "Ekosistem Air Tawar", "Proteksi dan Restorasi Waduk dan Danau"]],
+      ["Hidraulika dan bangunan air", ["Mekanika Fluida", "Hidraulika", "Sistem dan Rekayasa Irigasi", "Rekayasa Drainase", "Rekayasa Sungai", "Rekayasa Pondasi Bangunan Air", "Sistem dan Rekayasa Transportasi Air"]],
+      ["Struktur dan tanah", ["Statika", "Analisis Struktur", "Mekanika Tanah", "Ilmu Tanah", "Geologi", "Rekayasa Bahan Konstruksi"]],
+      ["Analisis, pemetaan, dan manajemen", ["Matematika Rekayasa", "Matematika dan Statistika", "Pemetaan dan Sistem Informasi Geospasial", "Menggambar Teknik", "Manajemen Proyek", "Manajemen Konstruksi Bangunan Air", "Teknologi Tepat Guna SDA"]],
+    ] },
     orgTitle: "Organisasi dan kepanitiaan",
     org: [
       { date: "Mei – Okt 2026", role: "Kepala Divisi Media", org: "KKN ITB 2026", point: "Memimpin strategi konten digital untuk meningkatkan interaksi audiens." },
@@ -63,7 +68,7 @@ export const content = {
     ],
     skillsTitle: "Keahlian dan bahasa",
     skills: [
-      ["Teknik", ["Analisis hidrologi", "Desain irigasi, drainase, dan bangunan air", "Kajian air perdesaan"]],
+      ["Teknik", ["Analisis hidrologi dan hidroklimatologi", "Hidraulika dan mekanika fluida", "Perencanaan irigasi dan drainase", "Rekayasa sungai dan bangunan air", "Analisis struktur, mekanika tanah, dan pondasi", "Pemetaan dan SIG", "Gambar teknik", "Manajemen proyek dan konstruksi", "Kajian air perdesaan"]],
       ["Bahasa", ["Indonesia: penutur asli", "Jepang: JLPT N3", "Inggris: TOEFL ITP 510, CEFR B1 (Mar 2026)"]],
       ["Cara bekerja", ["Komunikasi antarbudaya", "Perencanaan strategis", "Koordinasi logistik", "Media kreatif"]],
       ["Di luar kampus", ["Drummer rutin dalam ibadah gereja"]],
@@ -92,7 +97,12 @@ export const content = {
       { date: "Field study", role: "Rural Water Management", org: "Gebrakan Indonesia", points: ["Assessed rural communities to identify challenges in water access and sanitation.", "Applied hydrology and hydraulics to propose practical water management solutions for agricultural communities."] },
     ],
     eduTitle: "Education",
-    education: { date: "Jul 2024 – present", degree: "Bachelor of Water Resources Engineering and Management", school: "Institut Teknologi Bandung (ITB)", note: "TPSDA Dean’s List, academic year 2025/2026.", courseLabel: "Relevant coursework", courses: ["Hydrology", "Hydraulics", "Drainage Engineering", "Hydraulic Structures", "Port Engineering", "Irrigation Engineering", "Construction Materials Engineering"] },
+    education: { date: "Jul 2024 – present", degree: "Bachelor of Water Resources Engineering and Management", school: "Institut Teknologi Bandung (ITB)", note: "TPSDA Dean’s List, academic year 2025/2026.", courseLabel: "Relevant coursework", courseGroups: [
+      ["Hydrology and water environment", ["Hydrology", "Hydrological Engineering", "Hydroclimatology", "Freshwater Ecosystems", "Reservoir and Lake Protection and Restoration"]],
+      ["Hydraulics and water structures", ["Fluid Mechanics", "Hydraulics", "Irrigation Systems and Engineering", "Drainage Engineering", "River Engineering", "Foundation Engineering for Water Structures", "Water Transportation Systems and Engineering"]],
+      ["Structures and soil", ["Statics", "Structural Analysis", "Soil Mechanics", "Soil Science", "Geology", "Construction Materials Engineering"]],
+      ["Analysis, mapping and management", ["Engineering Mathematics", "Mathematics and Statistics", "Mapping and Geospatial Information Systems", "Technical Drawing", "Project Management", "Construction Management of Water Structures", "Appropriate Technology for Water Resources"]],
+    ] },
     orgTitle: "Organizations and committees",
     org: [
       { date: "May – Oct 2026", role: "Head of Media Division", org: "KKN ITB 2026", point: "Led digital content strategy to boost engagement." },
@@ -106,7 +116,7 @@ export const content = {
     ],
     skillsTitle: "Skills and languages",
     skills: [
-      ["Engineering", ["Hydrological analysis", "Irrigation, drainage and hydraulic structures design", "Rural water assessment"]],
+      ["Engineering", ["Hydrological and hydroclimate analysis", "Hydraulics and fluid mechanics", "Irrigation and drainage design", "River engineering and water structures", "Structural analysis, soil mechanics and foundations", "Mapping and GIS", "Technical drawing", "Project and construction management", "Rural water assessment"]],
       ["Languages", ["Indonesian: native", "Japanese: JLPT N3", "English: TOEFL ITP 510, CEFR B1 (Mar 2026)"]],
       ["Ways of working", ["Intercultural communication", "Strategic planning", "Logistics coordination", "Creative media"]],
       ["Outside campus", ["Regular drummer for church worship services"]],
