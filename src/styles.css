@@ -201,3 +201,6 @@ dialog:focus { outline: none; }
 .card.featured .card-text { padding-top: 18px; background: var(--panel); }
 .card.featured:hover .cover { transform: none; }
 @media (max-width: 860px) { .card.featured { height: 380px; } .card.featured .cover { height: calc(100% - 200px); } }
+
+/* Kunci gulir halaman selama jendela detail atau gambar terbuka */
+html:has(dialog[open]) { overflow: hidden; }
