@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { profile, content } from "./data.js";
 import Streamlines from "./Streamlines.jsx";
 import Works from "./Works.jsx";
+import Award from "./Award.jsx";
 import Lab from "./Lab.jsx";
 import Drum from "./Drum.jsx";
 
@@ -60,6 +61,7 @@ export default function App() {
         <section id="about" className="wrap about">
           <h2>{ui.aboutTitle}</h2>
           <p className="big">{t.summary}</p>
+          <Award lang={lang} />
         </section>
 
         <Works lang={lang} ui={ui} />

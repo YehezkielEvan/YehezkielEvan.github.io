@@ -166,6 +166,16 @@ html:has(dialog[open]) { overflow: hidden; }
 .about { display: grid; grid-template-columns: .5fr 1fr; gap: 64px; align-items: baseline; }
 .about .big { margin: 0; }
 
+/* Penghargaan Dean's List */
+.award { grid-column: 1 / -1; display: grid; grid-template-columns: 4fr 5fr 3fr; gap: 14px; }
+.award-text { align-self: center; padding-right: 18px; }
+.award-text h3 { font-size: clamp(1.9rem, 3vw, 2.35rem); color: var(--aqua); margin-bottom: 14px; }
+.award-text p { color: #c9dfe6; margin: 0; }
+.award button { height: 400px; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--panel); }
+.award img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.award button:hover img { transform: scale(1.04); }
+.award .saya img { object-position: 50% 12%; }
+
 /* Mozaik karya */
 .mosaic { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 300px; gap: 14px; }
 .tile { position: relative; grid-column: span 4; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #0c4650; text-align: left; }
@@ -235,6 +245,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .tile-text strong { font-size: 1.1rem; }
   .tile.irigasi strong { font-size: 1.5rem; }
   .tile:not(.irigasi):not(.plta) .tile-text > span { display: none; }
+  .award { grid-template-columns: 3fr 2fr; gap: 10px; margin-top: 16px; }
+  .award > .award-text { grid-column: 1 / -1; padding: 0 0 10px; }
+  .award button { height: 250px; }
   .lab { grid-template-columns: 1fr 1fr; gap: 10px; }
   .lab > *, .lab > .clip, .lab > .kelompok { grid-column: auto; }
   .lab > .lab-text { grid-column: 1 / -1; padding: 0 0 14px; }
@@ -254,4 +267,4 @@ html:has(dialog[open]) { overflow: hidden; }
   .strip { grid-template-columns: 3fr 2fr; gap: 10px; margin-top: 10px; }
   .strip button { height: 200px; }
 }
-@media (prefers-reduced-motion: reduce) { .tile:hover > img, .lab > button:hover img, .strip button:hover img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tile:hover > img, .award button:hover img, .lab > button:hover img, .strip button:hover img { transform: none; } }
