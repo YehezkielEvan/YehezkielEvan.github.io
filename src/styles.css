@@ -220,3 +220,25 @@ html:has(dialog[open]) { overflow: hidden; }
 .modal .sheets .frame img { position: absolute; inset: 0; }
 .detail td { white-space: nowrap; }
 @media (max-width: 560px) { .detail table { font-size: .8rem; } .detail th, .detail td { padding: 6px 3px; } }
+
+/* Kolase drum pelayanan */
+.collage { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 68px; gap: 14px; }
+.collage button { position: relative; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: var(--panel); }
+.collage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.collage button:hover img { transform: scale(1.03); }
+.collage .utama { grid-column: span 8; grid-row: span 6; }
+.collage .tim-natal { grid-column: span 4; grid-row: span 6; }
+.collage .tim-pohon { grid-column: span 5; grid-row: span 7; }
+.collage .band { grid-column: span 7; grid-row: span 4; }
+.collage .balik-drum { grid-column: span 3; grid-row: span 3; }
+.collage .tim-awal-tahun { grid-column: span 4; grid-row: span 3; }
+@media (max-width: 860px) {
+  .collage { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 10px; }
+  .collage button { grid-column: auto; grid-row: auto; aspect-ratio: 3 / 4; }
+  .collage .utama, .collage .band, .collage .balik-drum, .collage .tim-awal-tahun { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 3 / 2; }
+  .collage .tim-natal, .collage .tim-pohon { grid-column: auto; grid-row: auto; }
+  .collage .band { aspect-ratio: 2; }
+  .collage .balik-drum { aspect-ratio: 4 / 3; }
+  .collage .tim-awal-tahun { aspect-ratio: 720 / 422; }
+}
+@media (prefers-reduced-motion: reduce) { .collage img { transition: none; } .collage button:hover img { transform: none; } }

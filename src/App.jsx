@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { profile, content } from "./data.js";
 import Streamlines from "./Streamlines.jsx";
 import Works from "./Works.jsx";
+import Drum from "./Drum.jsx";
 
 const readLang = () => {
   try { return localStorage.getItem("lang") === "en" ? "en" : "id"; } catch { return "id"; }
@@ -106,6 +107,8 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        <Drum lang={lang} />
       </main>
 
       <footer id="contact">
