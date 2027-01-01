@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { works } from "./data.js";
 import { projects } from "./projects.js";
 import { details } from "./details.js";
+import { irigasi } from "./irigasi.js";
+import Viewer from "./Viewer.jsx";
 
-const all = [...projects, ...works];
+const all = [irigasi, ...projects, ...works];
 
 // Angka dari laporan: rasio Qd/Qp ruas D01-D18 dan pencairan biaya per tahun (Rp miliar).
 const ratio = [1.02, 0.32, 0, 0.25, 0.7, 0.3, 0.24, 0.21, 0.71, 0, 1.48, 1.57, 0.85, 1.38, 1.19, 0.82, 0, 1.08];
@@ -43,15 +45,34 @@ function Art({ type }) {
   );
 }
 
+function Table({ rows }) {
+  const [head, ...body] = rows;
+  return (
+    <table>
+      <thead><tr>{head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+      <tbody>{body.map((row) => <tr key={row[0]}>{row.map((cell, i) => (i ? <td key={i}>{cell}</td> : <th key={i} scope="row">{cell}</th>))}</tr>)}</tbody>
+    </table>
+  );
+}
+
 export default function Works({ lang, ui }) {
   const [filter, setFilter] = useState("*");
   const [active, setActive] = useState(null);
   const dialog = useRef(null);
+  const [view, setView] = useState(null);
   const tags = [...new Set(all.map((w) => w[lang].tag))];
   const shown = all.filter((w) => filter === "*" || w[lang].tag === filter);
 
   useEffect(() => setFilter("*"), [lang]);
-  useEffect(() => { if (active && !dialog.current.open) dialog.current.showModal(); }, [active]);
+  useEffect(() => {
+    if (!active || dialog.current.open) return;
+    dialog.current.showModal();
+    // Jangan lompat ke gambar pertama: mulai dari judul.
+    dialog.current.focus({ preventScroll: true });
+    dialog.current.scrollTop = 0;
+  }, [active]);
+  const sheets = active?.gallery?.flatMap((group) => group.items) ?? [];
+  const rows = (active && (active.details ?? details[active.key])?.[lang]) ?? [];
 
   return (
     <section id="work" className="wrap">
@@ -65,8 +86,8 @@ export default function Works({ lang, ui }) {
       </div>
       <div className="grid">
         {shown.map((w) => (
-          <button className={`card ${w.art || w.chart}`} key={w.key} onClick={() => setActive(w)} aria-label={`${ui.open}: ${w[lang].title}`}>
-            {w.chart ? <Chart type={w.chart} /> : w.photos[0] ? <img src={w.photos[0]} alt="" loading="lazy" /> : <Art type={w.art} />}
+          <button className={`card ${w.featured ? "featured" : w.art || w.chart}`} key={w.key} onClick={() => setActive(w)} aria-label={`${ui.open}: ${w[lang].title}`}>
+            {w.cover ? <img className="cover" src={w.cover} alt="" /> : w.chart ? <Chart type={w.chart} /> : w.photos[0] ? <img src={w.photos[0]} alt="" loading="lazy" /> : <Art type={w.art} />}
             <span className="card-text">
               <span className="tag">{w[lang].tag}</span>
               <strong>{w[lang].title}</strong>
@@ -75,22 +96,38 @@ export default function Works({ lang, ui }) {
           </button>
         ))}
       </div>
-      <dialog ref={dialog} onClose={() => setActive(null)} onClick={(e) => e.target === dialog.current && dialog.current.close()}>
+      <dialog ref={dialog} className={active?.gallery ? "wide" : ""} onClose={() => { setActive(null); setView(null); }} onClick={(e) => e.target === dialog.current && dialog.current.close()}>
         {active && (
           <div className="modal">
             <h3>{active[lang].title}</h3>
             <p className="org">{active[lang].org}</p>
             <p>{active[lang].desc}</p>
-            {active.chart && (
-              <>
-                <ul className="stats">{active[lang].stats.map(([v, l]) => <li key={l}><strong>{v}</strong><span>{l}</span></li>)}</ul>
-                <figure><Chart type={active.chart} /><figcaption>{active[lang].note}</figcaption></figure>
-              </>
+            {active[lang].stats && <ul className="stats">{active[lang].stats.map(([v, l]) => <li key={l}><strong>{v}</strong><span>{l}</span></li>)}</ul>}
+            {active.chart && <figure><Chart type={active.chart} /><figcaption>{active[lang].note}</figcaption></figure>}
+            {active.gallery && (
+              <div className="detail drawings">
+                <h4>{active[lang].drawings}</h4>
+                <p>{active[lang].hint}</p>
+                {active.gallery.map((group) => (
+                  <div key={group.en}>
+                    <h5>{group[lang]}</h5>
+                    <div className="sheets">
+                      {group.items.map((item) => (
+                        <button key={item.src} onClick={() => setView(sheets.indexOf(item))}>
+                          <span className="frame"><img src={item.thumb} alt="" loading="lazy" /></span>
+                          <strong>{item[lang].title}</strong>
+                          <span>{item[lang].caption}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             )}
-            {details[active.key]?.[lang].map(([head, body]) => (
+            {rows.map(([head, body]) => (
               <div className="detail" key={head}>
                 <h4>{head}</h4>
-                {Array.isArray(body) ? <ul>{body.map((item) => <li key={item}>{item}</li>)}</ul> : <p>{body}</p>}
+                {body.table ? <Table rows={body.table} /> : Array.isArray(body) ? <ul>{body.map((item) => <li key={item}>{item}</li>)}</ul> : <p>{body}</p>}
               </div>
             ))}
             {active.photos?.map((src) => <img key={src} src={src} alt={active[lang].title} />)}
@@ -101,6 +138,9 @@ export default function Works({ lang, ui }) {
           </div>
         )}
       </dialog>
+      {view !== null && sheets[view] && (
+        <Viewer items={sheets} index={view} lang={lang} labels={active[lang].zoom} onIndex={setView} onClose={() => setView(null)} />
+      )}
     </section>
   );
 }
