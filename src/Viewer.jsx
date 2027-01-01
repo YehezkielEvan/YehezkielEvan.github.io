@@ -86,9 +86,11 @@ export default function Viewer({ items, index, lang, labels, onIndex, onClose })
       <div className="viewer-bar">
         <p><strong>{item[lang].title}</strong><span>{item[lang].caption}</span></p>
         <div>
-          <button onClick={() => step(-1)} aria-label={labels.prev}>‹</button>
-          <span className="count">{index + 1} / {items.length}</span>
-          <button onClick={() => step(1)} aria-label={labels.next}>›</button>
+          {items.length > 1 && <>
+            <button onClick={() => step(-1)} aria-label={labels.prev}>‹</button>
+            <span className="count">{index + 1} / {items.length}</span>
+            <button onClick={() => step(1)} aria-label={labels.next}>›</button>
+          </>}
           <button onClick={() => zoomTo((z) => z / 1.5)} aria-label={labels.out} disabled={zoom <= 1}>−</button>
           <button onClick={() => zoomTo((z) => z * 1.5)} aria-label={labels.in} disabled={zoom >= max}>+</button>
           <button onClick={() => setZoom(1)}>{labels.fit}</button>

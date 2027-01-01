@@ -12,7 +12,6 @@ const photo = (file, id, en) => ({
 
 const photos = [
   photo("bersama", ["Penerima Dean’s List", "Bersama sesama penerima di ITB, Agustus 2026"], ["Dean’s List recipients", "With fellow recipients at ITB, August 2026"]),
-  photo("saya", ["Sertifikat prestasi akademik", "Tahun akademik 2025/2026"], ["Academic achievement certificate", "Academic year 2025/2026"]),
 ];
 
 const text = {
