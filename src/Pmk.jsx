@@ -38,7 +38,7 @@ const flyers = [
   ["25", "Hasil Open Recruitment Staf PMK ITB", "Kepengurusan 2026/2027", "2026/2027 term"],
   ["26", "Welcoming Party Staf PMK ITB", "30 September 2026", "30 September 2026"],
 ].map(([n, title, id, en]) => ({
-  src: `karya/pmk/flyer/${n}.webp`,
+  src: `karya/pmk/flyer/${n}.webp?v=2`, // naikkan angkanya kalau ada flyer yang diganti
   w: n === "07" ? 487 : 427,
   h: n === "07" ? 690 : 761,
   id: { title, caption: id },
