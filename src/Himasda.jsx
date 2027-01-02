@@ -11,9 +11,9 @@ const photo = (file, id, en, page = true) => ({
 
 // Lima foto pertama tampil di halaman, sisanya hanya di penampil foto.
 const photos = [
-  photo("bendera", ["Bendera HIMASDA-ITB", "Di Puncak Panyawangan"], ["The HIMASDA-ITB flag", "At Panyawangan peak"]),
-  photo("poster", ["Biro Media Kreatif", "Poster perkenalan biro"], ["Creative Media Bureau", "The bureau’s introduction poster"]),
   photo("voli", ["Bermain voli", "Dengan seragam himpunan"], ["Playing volleyball", "In the association’s jersey"]),
+  photo("poster", ["Biro Media Kreatif", "Poster perkenalan biro"], ["Creative Media Bureau", "The bureau’s introduction poster"]),
+  photo("bendera-himpunan", ["Bendera HIMASDA-ITB", "Di Puncak Panyawangan"], ["The HIMASDA-ITB flag", "At Panyawangan peak"]),
   photo("jaket", ["Malam bersama", "Berjaket himpunan, Oktober 2026"], ["A night together", "In association jackets, October 2026"]),
   photo("kebersamaan", ["Kebersamaan", "Bersama teman-teman himpunan"], ["Togetherness", "With friends from the association"]),
   photo("wisuda", ["Perayaan wisuda", "Di depan bendera himpunan"], ["Graduation celebration", "In front of the association’s flag"], false),
