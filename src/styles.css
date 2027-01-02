@@ -2,7 +2,7 @@
   color-scheme: dark;
   --deep: #041521;
   --panel: #0a2233;
-  --line: #17384d;
+  --line: #24506a;
   --text: #e8f4f6;
   --muted: #98b6c3;
   --aqua: #7ee8dc;
@@ -81,7 +81,7 @@ dialog::backdrop { background: rgba(2, 10, 17, .8); backdrop-filter: blur(4px); 
 .edu summary:hover { color: var(--aqua); }
 .edu details p, .edu details ul { color: var(--muted); margin: 0; padding-bottom: 16px; }
 
-footer { margin-top: 140px; padding: 110px 0 44px; text-align: center; background: radial-gradient(700px 380px at 50% 100%, #0f4768, transparent 75%), #061c2b; border-top: 1px solid var(--line); }
+footer { position: relative; margin-top: 0; padding: 70px 0 44px; text-align: center; background: radial-gradient(900px 480px at 50% 110%, #14708a, transparent 75%), #082f42; }
 footer h2 { font-size: clamp(2.6rem, 7vw, 5rem); margin-bottom: 20px; }
 footer p { color: var(--muted); max-width: 52ch; margin-inline: auto; }
 .reach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 940px; margin: 40px auto 0; }
@@ -226,6 +226,20 @@ html:has(dialog[open]) { overflow: hidden; }
 .lab > .ruang img { object-position: 100% 50%; }
 .lab > button:hover img { transform: scale(1.04); }
 
+/* HIMASDA: bendera besar di kiri, teks dan dua foto di kanan, dua foto mendatar di bawah */
+.hima { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.shot { position: relative; height: 330px; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--panel); }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.shot:hover img { transform: scale(1.04); }
+.hima > .bendera { grid-column: 1 / span 6; grid-row: 1 / span 2; height: auto; min-height: 620px; }
+.hima > .poster { grid-column: span 3; }
+.hima > .voli { grid-column: span 3; }
+.hima > .jaket { grid-column: span 7; }
+.hima > .kebersamaan { grid-column: span 5; }
+.hima-text { grid-column: 7 / span 6; align-self: center; padding: 10px 0 24px 34px; }
+.hima-text h2 { margin-bottom: 14px; }
+.hima-text .btn { margin-top: 14px; }
+
 /* PMK: teks di samping foto tim, lalu tiga foto sama besar */
 .pmk { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
 .pmk > button { position: relative; grid-column: span 6; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--panel); }
@@ -253,7 +267,7 @@ html:has(dialog[open]) { overflow: hidden; }
 #drum { padding-top: 120px; }
 .stage { position: relative; min-height: min(88svh, 760px); display: flex; align-items: center; overflow: hidden; }
 .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
-.stage::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--deep) 4%, rgba(4, 21, 33, .82) 30%, transparent 62%); }
+.stage::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #06202f 4%, rgba(6, 32, 47, .82) 30%, transparent 62%); }
 .stage .wrap { position: relative; z-index: 2; width: 100%; }
 .stage h2 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 9ch; }
 .stage p { max-width: 30ch; margin: 18px 0 24px; font-size: 1.1rem; }
@@ -298,6 +312,13 @@ html:has(dialog[open]) { overflow: hidden; }
   .kkn > .tim { aspect-ratio: 1450 / 1150; }
   .kkn > .clip video { aspect-ratio: auto; }
   .kkn-text { padding: 14px 0 20px; }
+  .hima { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hima > .hima-text { grid-column: 1 / -1; order: -1; padding: 0 0 14px; }
+  .hima > .bendera { grid-column: 1 / -1; grid-row: auto; min-height: 0; aspect-ratio: 1048 / 1147; }
+  .shot { height: 230px; }
+  .hima > .poster, .hima > .voli { grid-column: auto; }
+  .hima > .jaket, .hima > .kebersamaan { grid-column: 1 / -1; height: 220px; }
+  .hima > .kebersamaan { height: 300px; }
   .pmk { grid-template-columns: 1fr 1fr; gap: 10px; }
   .pmk > .pmk-text, .pmk > .tim { grid-column: 1 / -1; padding-right: 0; }
   .pmk > .permainan, .pmk > .kebersamaan { grid-column: auto; aspect-ratio: 4 / 3; }
@@ -318,7 +339,9 @@ html:has(dialog[open]) { overflow: hidden; }
   #drum { padding-top: 80px; }
   .stage { min-height: 0; display: block; }
   .stage > img { position: static; height: auto; aspect-ratio: 4 / 5; object-position: 78% 50%; }
-  .stage::before { background: linear-gradient(transparent 30%, var(--deep) 74%); }
+  .stage::before { content: none; }
+  .stage > img { -webkit-mask: linear-gradient(#000 45%, transparent 96%); mask: linear-gradient(#000 45%, transparent 96%); }
+  .stage h2, .stage p { text-shadow: 0 0 16px #06202f, 0 0 6px #06202f; }
   .stage .wrap { margin-top: -170px; }
   .clips { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
   .clip { height: auto; }
@@ -329,3 +352,28 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .tile:hover > img, .pmk > button:hover img, .kkn > button:hover img, .award button:hover img, .lab > button:hover img, .strip button:hover img { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .flyers-track { animation: none; } .flyers-window { overflow-x: auto; } }
+
+/* Latar: gradien dari permukaan ke dasar air, garis kontur DAS, dan cahaya lembut */
+main { position: relative; isolation: isolate; padding-bottom: 260px; background: linear-gradient(#0b3550 calc(100svh + 120px), #072a3e calc(100svh + 900px), #05202f 20%, #0a3947 36%, #06212f 50%, #0a2c4a 66%, #071f33 82%, #082c3f); }
+.depth { position: absolute; inset: 0; z-index: -1; overflow: hidden; background:
+  radial-gradient(900px 700px at 100% 17%, rgba(47, 159, 208, .26), transparent 70%),
+  radial-gradient(900px 800px at 0 31%, rgba(70, 200, 186, .2), transparent 70%),
+  radial-gradient(1000px 800px at 100% 47%, rgba(64, 120, 220, .22), transparent 70%),
+  radial-gradient(900px 800px at 0 64%, rgba(47, 159, 208, .24), transparent 70%),
+  radial-gradient(900px 700px at 100% 86%, rgba(70, 200, 186, .2), transparent 70%); }
+.depth::before { content: ""; position: absolute; inset: 0; background: url(/latar/kontur.svg) 50% 0 / 1400px; opacity: .17; -webkit-mask: linear-gradient(transparent 100svh, #000 calc(100svh + 260px)); mask: linear-gradient(transparent 100svh, #000 calc(100svh + 260px)); }
+.hero-fade { position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, #0b3550); }
+
+/* Pita bertepi gelombang */
+.pita { --wave: 56px; position: relative; margin-top: 130px; padding: calc(var(--wave) + 64px) 0 calc(var(--wave) + 70px); }
+.pita::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(900px 600px at 15% 20%, rgba(126, 232, 220, .22), transparent 70%), linear-gradient(150deg, #0f6a68, #0b4a5c 55%, #0a3550); -webkit-mask: var(--edges); mask: var(--edges);
+  --edges: url(/latar/pita-atas.svg) 0 0 / 1200px var(--wave) repeat-x, linear-gradient(#000, #000) 0 50% / 100% calc(100% - 2 * var(--wave) + 2px) no-repeat, url(/latar/pita-bawah.svg) 0 100% / 1200px var(--wave) repeat-x; }
+
+/* Permukaan laut di atas kontak, bergerak pelan */
+.sea { position: absolute; inset: auto 0 100%; height: 120px; margin-bottom: -1px; overflow: hidden; pointer-events: none; }
+.sea i { position: absolute; inset: 0 -1200px 0 0; background: url(/latar/ombak-1.svg) 0 100% / 1200px 100% repeat-x; animation: sea 26s linear infinite; }
+.sea i:nth-child(2) { background-image: url(/latar/ombak-2.svg); animation-duration: 19s; animation-direction: reverse; }
+.sea i:nth-child(3) { background-image: url(/latar/ombak-3.svg); animation-duration: 14s; }
+@keyframes sea { to { transform: translateX(-1200px); } }
+@media (prefers-reduced-motion: reduce) { .sea i { animation: none; } .shot:hover img { transform: none; } }
+@media (max-width: 860px) { .pita { --wave: 34px; margin-top: 80px; } .sea { height: 70px; } main { padding-bottom: 170px; } .depth::before { background-size: 900px; } }

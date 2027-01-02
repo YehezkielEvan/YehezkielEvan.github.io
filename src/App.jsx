@@ -5,6 +5,7 @@ import Works from "./Works.jsx";
 import Award from "./Award.jsx";
 import Kkn from "./Kkn.jsx";
 import Lab from "./Lab.jsx";
+import Himasda from "./Himasda.jsx";
 import Pmk from "./Pmk.jsx";
 import Drum from "./Drum.jsx";
 
@@ -41,8 +42,10 @@ export default function App() {
       </header>
 
       <main>
+        <div className="depth" aria-hidden="true" />
         <section id="home" className="hero">
           <Streamlines targetRef={pillar} />
+          <div className="hero-fade" aria-hidden="true" />
           <div className="wrap hero-grid">
             <div className="hero-text">
               <p className="hello">{ui.hello}</p>
@@ -71,6 +74,8 @@ export default function App() {
         <Kkn lang={lang} />
 
         <Lab lang={lang} />
+
+        <Himasda lang={lang} />
 
         <Pmk lang={lang} />
 
@@ -116,6 +121,7 @@ export default function App() {
       </main>
 
       <footer id="contact">
+        <div className="sea" aria-hidden="true"><i /><i /><i /></div>
         <div className="wrap">
           <h2>{t.contactTitle}</h2>
           <p>{t.contactText}</p>
