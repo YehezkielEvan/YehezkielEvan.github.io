@@ -17,7 +17,7 @@ export const profile = {
   whatsapp: "6281219487163", // format internasional tanpa + atau 0 di depan
   phone: "0812-1948-7163",
   instagram: "kieldesu_",
-  linkedin: "", // isi URL, contoh: https://www.linkedin.com/in/nama-kamu
+  linkedin: "https://www.linkedin.com/in/yehezkiel-evan-51794a2a0/",
   github: "https://github.com/YehezkielEvan",
   photo: "sampul/depan.webp",
 };
