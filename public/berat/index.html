@@ -51,10 +51,11 @@ button{font:inherit;cursor:pointer}
 </section>
 
 <style>
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+.two>*{min-width:0}
 .mfld label{display:block;font-size:11px;color:var(--ink2);margin-bottom:4px}
-.mrow{display:flex;gap:6px;align-items:stretch}
-.mrow input{flex:1;min-width:0;font-size:26px;font-weight:600;text-align:center;padding:9px 6px;border:1px solid var(--ring);border-radius:10px;background:var(--plane);color:var(--ink);font-variant-numeric:tabular-nums}
+.mrow{display:flex;gap:6px;align-items:stretch;min-width:0}
+.mrow input{flex:1;min-width:0;width:100%;font-size:26px;font-weight:600;text-align:center;padding:9px 6px;border:1px solid var(--ring);border-radius:10px;background:var(--plane);color:var(--ink);font-variant-numeric:tabular-nums}
 .mrow input:focus{outline:2px solid var(--blue);outline-offset:-1px}
 .mrow .u{display:flex;align-items:center;font-size:14px;color:var(--ink2);font-weight:600}
 .save{width:100%;margin-top:10px;padding:13px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;font-size:16px}
@@ -67,9 +68,9 @@ button{font:inherit;cursor:pointer}
   <h2>CATAT SEKARANG</h2>
   <div class="two">
     <div class="mfld"><label for="wIn">Berat badan</label>
-      <div class="mrow"><input id="wIn" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="0,00" aria-label="Berat hari ini dalam kilogram"><span class="u">kg</span></div></div>
+      <div class="mrow"><input id="wIn" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" size="1" placeholder="0,00" aria-label="Berat hari ini dalam kilogram"><span class="u">kg</span></div></div>
     <div class="mfld"><label for="cIn">Lingkar perut <span class="opt">(boleh kosong)</span></label>
-      <div class="mrow"><input id="cIn" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="—" aria-label="Lingkar perut dalam sentimeter"><span class="u">cm</span></div></div>
+      <div class="mrow"><input id="cIn" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" size="1" placeholder="—" aria-label="Lingkar perut dalam sentimeter"><span class="u">cm</span></div></div>
   </div>
   <button class="save" id="wSave">Simpan</button>
   <div class="note" id="wNote"></div>
@@ -129,13 +130,13 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}
   <h2>TARGET</h2>
   <div class="sub">BERAT BADAN</div>
   <div class="two">
-    <div class="fld"><label for="gStart">Berat awal (kg)</label><input id="gStart" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="0,00"></div>
-    <div class="fld"><label for="gTgt">Target berat (kg)</label><input id="gTgt" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="80"></div>
+    <div class="fld"><label for="gStart">Berat awal (kg)</label><input id="gStart" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" size="1" placeholder="0,00"></div>
+    <div class="fld"><label for="gTgt">Target berat (kg)</label><input id="gTgt" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" size="1" placeholder="80"></div>
   </div>
   <div class="sub">LINGKAR PERUT (BOLEH KOSONG)</div>
   <div class="two">
-    <div class="fld"><label for="gcStart">Lingkar awal (cm)</label><input id="gcStart" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="—"></div>
-    <div class="fld"><label for="gcTgt">Target lingkar (cm)</label><input id="gcTgt" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="—"></div>
+    <div class="fld"><label for="gcStart">Lingkar awal (cm)</label><input id="gcStart" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" size="1" placeholder="—"></div>
+    <div class="fld"><label for="gcTgt">Target lingkar (cm)</label><input id="gcTgt" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" size="1" placeholder="—"></div>
   </div>
   <div class="sub">PERIODE</div>
   <div class="two">
@@ -356,16 +357,18 @@ $("gSave").addEventListener("click",function(){
   var all=list();
   if(!sd)sd=all.length?all[0].at.slice(0,10):today();
   if(dayDiff(sd,td)<=0){$("gNote").textContent="Tanggal target harus setelah tanggal mulai.";return}
-  if(!isFinite(sk))sk=all.length?all[0].kg:tk;
-  g.startKg=Math.round(sk*100)/100;g.targetKg=Math.round(tk*100)/100;
+  if(!isFinite(sk)&&all.length)sk=all[0].kg;
+  if(isFinite(sk))g.startKg=Math.round(sk*100)/100;
+  g.targetKg=Math.round(tk*100)/100;
   g.startDate=sd;g.targetDate=td;
   if(isFinite(tc)&&tc>=30&&tc<=250){
     g.targetCm=Math.round(tc*10)/10;
-    if(!isFinite(sc)){var wc=withCm();sc=wc.length?wc[0].cm:tc}
-    g.startCm=Math.round(sc*10)/10;
+    if(!isFinite(sc)){var wc=withCm();if(wc.length)sc=wc[0].cm}
+    if(isFinite(sc))g.startCm=Math.round(sc*10)/10;
   }
   putGoal(g);
   $("gNote").textContent="Target disimpan: "+num(g.targetKg,2)+" kg"+(isFinite(g.targetCm)?" dan "+num(g.targetCm)+" cm":"")+" pada "+fmtLong(td)+".";
+  touchedG=false;
   render();
 });
 

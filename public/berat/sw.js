@@ -2,7 +2,7 @@
    Tugasnya hanya satu: menyimpan tampilan aplikasi di perangkat
    supaya tetap bisa dibuka tanpa internet. Data catatan TIDAK
    lewat sini — itu tersimpan di localStorage perangkat. */
-var CACHE = "berat-v3";
+var CACHE = "berat-v4";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest",
               "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 
