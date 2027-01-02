@@ -67,7 +67,7 @@ button{font:inherit;cursor:pointer}
   <h2>CATAT SEKARANG</h2>
   <div class="two">
     <div class="mfld"><label for="wIn">Berat badan</label>
-      <div class="mrow"><input id="wIn" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="0,0"><span class="u">kg</span></div></div>
+      <div class="mrow"><input id="wIn" type="number" inputmode="decimal" step="0.01" min="20" max="400" placeholder="0,00"><span class="u">kg</span></div></div>
     <div class="mfld"><label for="cIn">Lingkar perut <span class="opt">(boleh kosong)</span></label>
       <div class="mrow"><input id="cIn" type="number" inputmode="decimal" step="0.5" min="30" max="250" placeholder="—"><span class="u">cm</span></div></div>
   </div>
@@ -129,8 +129,8 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}
   <h2>TARGET</h2>
   <div class="sub">BERAT BADAN</div>
   <div class="two">
-    <div class="fld"><label for="gStart">Berat awal (kg)</label><input id="gStart" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="0,0"></div>
-    <div class="fld"><label for="gTgt">Target berat (kg)</label><input id="gTgt" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="80"></div>
+    <div class="fld"><label for="gStart">Berat awal (kg)</label><input id="gStart" type="number" inputmode="decimal" step="0.01" min="20" max="400" placeholder="0,00"></div>
+    <div class="fld"><label for="gTgt">Target berat (kg)</label><input id="gTgt" type="number" inputmode="decimal" step="0.01" min="20" max="400" placeholder="80"></div>
   </div>
   <div class="sub">LINGKAR PERUT (BOLEH KOSONG)</div>
   <div class="two">
@@ -154,7 +154,7 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}
 .row .d small{display:block;color:var(--ink2);font-size:11px}
 .row .kg{font-weight:650;font-variant-numeric:tabular-nums;text-align:right;line-height:1.3}
 .row .kg small{display:block;font-weight:400;color:var(--ink2);font-size:11px}
-.row .dl{font-size:11.5px;font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+.row .dl{font-size:11.5px;font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
 .row .x{border:0;background:transparent;color:var(--ink2);font-size:16px;line-height:1;padding:2px 4px}
 .more{width:100%;margin-top:8px;padding:9px;border:1px solid var(--ring);border-radius:9px;background:transparent;color:var(--ink2);font-size:13px}
 </style>
@@ -253,7 +253,7 @@ function clean(id,v){
     if(v.ts){var dt=new Date(v.ts);if(!isNaN(dt))t=p2(dt.getHours())+":"+p2(dt.getMinutes())+":"+p2(dt.getSeconds())}
     at=base+"T"+t;
   }
-  var r={id:id,at:at,kg:Math.round(kg*10)/10,ts:v.ts||at};
+  var r={id:id,at:at,kg:Math.round(kg*100)/100,ts:v.ts||at};
   var cm=+v.cm;if(isFinite(cm)&&cm>=30&&cm<=250)r.cm=Math.round(cm*10)/10;
   return r;
 }
@@ -320,7 +320,7 @@ $("wSave").addEventListener("click",function(){
     if(!isFinite(c)||c<30||c>250){$("wNote").textContent="Lingkar perut harus 30–250 cm, atau kosongkan saja.";return}
     c=Math.round(c*10)/10;
   }
-  var r=addRec(Math.round(v*10)/10,c);
+  var r=addRec(Math.round(v*100)/100,c);
   if(!goal||!isFinite(goal.startKg)){
     var g=goal||{};
     if(!isFinite(g.startKg))g.startKg=r.kg;
@@ -332,7 +332,7 @@ $("wSave").addEventListener("click",function(){
   $("wNote").textContent="";
   $("wNote").appendChild(document.createTextNode("Tersimpan pukul "+fmtClock(r.at)+": "));
   var b=document.createElement("b");
-  b.textContent=num(r.kg)+" kg"+(isFinite(r.cm)?" · "+num(r.cm)+" cm":"");
+  b.textContent=num(r.kg,2)+" kg"+(isFinite(r.cm)?" · "+num(r.cm)+" cm":"");
   $("wNote").appendChild(b);
   render();
 });
@@ -353,7 +353,7 @@ $("gSave").addEventListener("click",function(){
   if(!sd)sd=all.length?all[0].at.slice(0,10):today();
   if(dayDiff(sd,td)<=0){$("gNote").textContent="Tanggal target harus setelah tanggal mulai.";return}
   if(!isFinite(sk))sk=all.length?all[0].kg:tk;
-  g.startKg=Math.round(sk*10)/10;g.targetKg=Math.round(tk*10)/10;
+  g.startKg=Math.round(sk*100)/100;g.targetKg=Math.round(tk*100)/100;
   g.startDate=sd;g.targetDate=td;
   if(isFinite(tc)&&tc>=30&&tc<=250){
     g.targetCm=Math.round(tc*10)/10;
@@ -361,7 +361,7 @@ $("gSave").addEventListener("click",function(){
     g.startCm=Math.round(sc*10)/10;
   }
   putGoal(g);
-  $("gNote").textContent="Target disimpan: "+num(g.targetKg)+" kg"+(isFinite(g.targetCm)?" dan "+num(g.targetCm)+" cm":"")+" pada "+fmtLong(td)+".";
+  $("gNote").textContent="Target disimpan: "+num(g.targetKg,2)+" kg"+(isFinite(g.targetCm)?" dan "+num(g.targetCm)+" cm":"")+" pada "+fmtLong(td)+".";
   render();
 });
 
@@ -466,14 +466,14 @@ function renderTiles(){
     var c=document.createElement("div");c.className="s";c.textContent=s||"";
     d.appendChild(a);d.appendChild(b);d.appendChild(c);h.appendChild(d);
   }
-  tile("Berat terkini",last?num(last.kg)+" kg":"—",last?fmtShort(last.at)+" pkl "+fmtClock(last.at):"belum ada data");
+  tile("Berat terkini",last?num(last.kg,2)+" kg":"—",last?fmtShort(last.at)+" pkl "+fmtClock(last.at):"belum ada data");
   if(last&&first&&all.length>1){
     var dv=last.kg-first.kg;
-    tile("Sejak awal catat",(dv>0?"+":"")+num(dv)+" kg",fmtShort(first.at)+" → "+fmtShort(last.at),dv>0?"up":dv<0?"down":"");
+    tile("Sejak awal catat",(dv>0?"+":"")+num(dv,2)+" kg",fmtShort(first.at)+" → "+fmtShort(last.at),dv>0?"up":dv<0?"down":"");
   }else tile("Sejak awal catat","—","perlu 2 catatan");
   if(goal&&isFinite(goal.targetKg)&&last){
     var sisa=last.kg-goal.targetKg;
-    tile("Sisa ke target",num(Math.abs(sisa))+" kg",sisa>0?"menuju "+num(goal.targetKg)+" kg":"target tercapai",sisa>0?"":"down");
+    tile("Sisa ke target",num(Math.abs(sisa),2)+" kg",sisa>0?"menuju "+num(goal.targetKg,2)+" kg":"target tercapai",sisa>0?"":"down");
     var hd=goal.targetDate?dayDiff(today(),goal.targetDate):null;
     tile("Waktu tersisa",hd==null?"—":hd>0?hd+" hari":hd===0?"hari ini":"lewat",goal.targetDate?fmtShort(goal.targetDate):"");
   }else{
@@ -496,7 +496,7 @@ function renderTiles(){
 var NS="http://www.w3.org/2000/svg";
 function el(t,a){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);return n}
 
-function drawChart(host,legEl,tipEl,data,gl,unit,colorVar,emptyMsg){
+function drawChart(host,legEl,tipEl,data,gl,unit,dec,colorVar,emptyMsg){
   host.textContent="";legEl.textContent="";
   if(!data.length){var p=document.createElement("div");p.className="empty";p.textContent=emptyMsg;host.appendChild(p);return}
   var pts=data.map(function(r){return {t:atMs(r.at),v:r.v,at:r.at}});
@@ -541,7 +541,7 @@ function drawChart(host,legEl,tipEl,data,gl,unit,colorVar,emptyMsg){
     if(gl.t1>=x0&&gl.t1<=x1){
       svg.appendChild(el("circle",{cx:X(gl.t1).toFixed(1),cy:Y(gl.v1).toFixed(1),r:4.5,fill:"var(--orange)",stroke:"var(--s1)","stroke-width":2}));
       var glb=el("text",{x:(X(gl.t1)-6).toFixed(1),y:(Y(gl.v1)-8).toFixed(1),"text-anchor":"end","font-size":10,"font-weight":600,fill:"var(--ink)"});
-      glb.textContent=num(gl.v1)+" "+unit;svg.appendChild(glb);
+      glb.textContent=num(gl.v1,dec)+" "+unit;svg.appendChild(glb);
     }
   }
   var dstr="";
@@ -553,7 +553,7 @@ function drawChart(host,legEl,tipEl,data,gl,unit,colorVar,emptyMsg){
   var lp=pts[pts.length-1];
   svg.appendChild(el("circle",{cx:X(lp.t).toFixed(1),cy:Y(lp.v).toFixed(1),r:4.5,fill:colorVar,stroke:"var(--s1)","stroke-width":2}));
   var ll=el("text",{x:Math.min(X(lp.t)+7,W-R).toFixed(1),y:(Y(lp.v)-8).toFixed(1),"text-anchor":X(lp.t)>W-60?"end":"start","font-size":10,"font-weight":600,fill:"var(--ink)"});
-  ll.textContent=num(lp.v)+" "+unit;svg.appendChild(ll);
+  ll.textContent=num(lp.v,dec)+" "+unit;svg.appendChild(ll);
 
   var cross=el("line",{x1:0,x2:0,y1:T,y2:T+ih,stroke:"var(--axis)","stroke-width":1,opacity:0});
   svg.appendChild(cross);
@@ -573,10 +573,10 @@ function drawChart(host,legEl,tipEl,data,gl,unit,colorVar,emptyMsg){
     tipEl.textContent="";
     var l1=document.createElement("div");l1.style.color="var(--ink2)";
     l1.textContent=fmtShort(best.at)+" · "+fmtClock(best.at);
-    var l2=document.createElement("div");var b1=document.createElement("b");b1.textContent=num(best.v)+" "+unit;l2.appendChild(b1);
+    var l2=document.createElement("div");var b1=document.createElement("b");b1.textContent=num(best.v,dec)+" "+unit;l2.appendChild(b1);
     tipEl.appendChild(l1);tipEl.appendChild(l2);
     if(g!=null){var l3=document.createElement("div");l3.style.color="var(--ink2)";
-      l3.textContent="target "+num(g)+" "+unit+" ("+(best.v-g>0?"+":"")+num(best.v-g)+")";tipEl.appendChild(l3)}
+      l3.textContent="target "+num(g,dec)+" "+unit+" ("+(best.v-g>0?"+":"")+num(best.v-g,dec)+")";tipEl.appendChild(l3)}
     var hb=host.getBoundingClientRect();
     tipEl.style.left=Math.max(56,Math.min(X(best.t)/W*r.width+(r.left-hb.left),hb.width-56))+"px";
     tipEl.style.top=(Y(best.v)/H*r.height+(r.top-hb.top))+"px";
@@ -591,12 +591,12 @@ function drawChart(host,legEl,tipEl,data,gl,unit,colorVar,emptyMsg){
 
 function renderCharts(){
   var w=list().filter(inRange).map(function(r){return {at:r.at,v:r.kg}});
-  drawChart($("wHost"),$("wLeg"),$("wTip"),w,goalLine("kg"),"kg","var(--blue)","Belum ada data. Simpan berat Anda untuk mulai melihat grafik.");
+  drawChart($("wHost"),$("wLeg"),$("wTip"),w,goalLine("kg"),"kg",2,"var(--blue)","Belum ada data. Simpan berat Anda untuk mulai melihat grafik.");
   var wc=withCm();
   $("cCard").hidden=!wc.length;
   if(wc.length){
     var c=wc.filter(inRange).map(function(r){return {at:r.at,v:r.cm}});
-    drawChart($("cHost"),$("cLeg"),$("cTip"),c,goalLine("cm"),"cm","var(--aqua)","Belum ada data lingkar perut pada rentang ini.");
+    drawChart($("cHost"),$("cLeg"),$("cTip"),c,goalLine("cm"),"cm",1,"var(--aqua)","Belum ada data lingkar perut pada rentang ini.");
   }
 }
 
@@ -613,10 +613,10 @@ function renderHist(){
       a.appendChild(document.createTextNode(fmtLong(r.at)));
       var sm=document.createElement("small");sm.textContent="pukul "+fmtClock(r.at);a.appendChild(sm);
       var b=document.createElement("div");b.className="kg";
-      b.appendChild(document.createTextNode(num(r.kg)+" kg"));
+      b.appendChild(document.createTextNode(num(r.kg,2)+" kg"));
       if(isFinite(r.cm)){var s2=document.createElement("small");s2.textContent=num(r.cm)+" cm";b.appendChild(s2)}
       var c=document.createElement("div");c.className="dl";
-      if(prev){var dv=r.kg-prev.kg;c.textContent=(dv>0?"+":"")+num(dv);c.className+=dv>0?" up":dv<0?" down":""}
+      if(prev){var dv=r.kg-prev.kg;c.textContent=(dv>0?"+":"")+num(dv,2);c.className+=dv>0?" up":dv<0?" down":""}
       var x=document.createElement("button");x.className="x";x.type="button";x.textContent="×";
       x.setAttribute("aria-label","Hapus catatan "+fmtLong(r.at)+" pukul "+fmtClock(r.at));
       x.addEventListener("click",function(){delRec(r.id);render()});
