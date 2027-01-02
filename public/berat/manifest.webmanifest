@@ -1,0 +1,17 @@
+{
+  "name": "Catatan Berat Badan",
+  "short_name": "Berat",
+  "description": "Pencatat berat badan dan lingkar perut harian dengan grafik dan garis target. Data tersimpan di perangkat Anda sendiri.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f9f9f9",
+  "theme_color": "#257de0",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
