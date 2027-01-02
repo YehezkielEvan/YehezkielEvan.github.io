@@ -67,9 +67,9 @@ button{font:inherit;cursor:pointer}
   <h2>CATAT SEKARANG</h2>
   <div class="two">
     <div class="mfld"><label for="wIn">Berat badan</label>
-      <div class="mrow"><input id="wIn" type="number" inputmode="decimal" step="0.01" min="20" max="400" placeholder="0,00"><span class="u">kg</span></div></div>
+      <div class="mrow"><input id="wIn" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="0,00" aria-label="Berat hari ini dalam kilogram"><span class="u">kg</span></div></div>
     <div class="mfld"><label for="cIn">Lingkar perut <span class="opt">(boleh kosong)</span></label>
-      <div class="mrow"><input id="cIn" type="number" inputmode="decimal" step="0.5" min="30" max="250" placeholder="—"><span class="u">cm</span></div></div>
+      <div class="mrow"><input id="cIn" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="—" aria-label="Lingkar perut dalam sentimeter"><span class="u">cm</span></div></div>
   </div>
   <button class="save" id="wSave">Simpan</button>
   <div class="note" id="wNote"></div>
@@ -129,13 +129,13 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}
   <h2>TARGET</h2>
   <div class="sub">BERAT BADAN</div>
   <div class="two">
-    <div class="fld"><label for="gStart">Berat awal (kg)</label><input id="gStart" type="number" inputmode="decimal" step="0.01" min="20" max="400" placeholder="0,00"></div>
-    <div class="fld"><label for="gTgt">Target berat (kg)</label><input id="gTgt" type="number" inputmode="decimal" step="0.01" min="20" max="400" placeholder="80"></div>
+    <div class="fld"><label for="gStart">Berat awal (kg)</label><input id="gStart" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="0,00"></div>
+    <div class="fld"><label for="gTgt">Target berat (kg)</label><input id="gTgt" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="80"></div>
   </div>
   <div class="sub">LINGKAR PERUT (BOLEH KOSONG)</div>
   <div class="two">
-    <div class="fld"><label for="gcStart">Lingkar awal (cm)</label><input id="gcStart" type="number" inputmode="decimal" step="0.5" min="30" max="250" placeholder="—"></div>
-    <div class="fld"><label for="gcTgt">Target lingkar (cm)</label><input id="gcTgt" type="number" inputmode="decimal" step="0.5" min="30" max="250" placeholder="—"></div>
+    <div class="fld"><label for="gcStart">Lingkar awal (cm)</label><input id="gcStart" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="—"></div>
+    <div class="fld"><label for="gcTgt">Target lingkar (cm)</label><input id="gcTgt" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="—"></div>
   </div>
   <div class="sub">PERIODE</div>
   <div class="two">
@@ -217,6 +217,10 @@ function fmtShort(s){var d=pd(String(s).slice(0,10));return d.getDate()+" "+MON[
 function fmtLong(s){var d=pd(String(s).slice(0,10));return DAY[d.getDay()]+", "+d.getDate()+" "+MONL[d.getMonth()]+" "+d.getFullYear()}
 function fmtClock(at){return String(at).slice(11,16)}
 function dayDiff(a,b){return Math.round((pd(b)-pd(a))/864e5)}
+function pnum(s){s=String(s==null?"":s).replace(/\s/g,"");
+  if(s.indexOf(",")>-1&&s.indexOf(".")>-1)s=s.replace(/\./g,"");
+  return parseFloat(s.replace(",","."));}
+function vin(v){return isFinite(v)?String(v).replace(".",","):""}
 function mkId(at){var ms=("00"+new Date().getMilliseconds()).slice(-3);
   return String(at).replace(/[:.]/g,"-")+"-"+ms+"-"+Math.random().toString(36).slice(2,5)}
 
@@ -312,11 +316,11 @@ function putGoal(g){g.ts=nowIso();goal=g;saveAll()}
 
 /* ---------- simpan ---------- */
 $("wSave").addEventListener("click",function(){
-  var v=parseFloat(String($("wIn").value).replace(",","."));
-  if(!isFinite(v)||v<20||v>400){$("wNote").textContent="Masukkan berat antara 20–400 kg.";return}
+  var v=pnum($("wIn").value);
+  if(!isFinite(v)||v<20||v>400){$("wNote").textContent="Masukkan berat antara 20–400 kg, misalnya 83,49.";return}
   var craw=String($("cIn").value).trim(), c=NaN;
   if(craw){
-    c=parseFloat(craw.replace(",","."));
+    c=pnum(craw);
     if(!isFinite(c)||c<30||c>250){$("wNote").textContent="Lingkar perut harus 30–250 cm, atau kosongkan saja.";return}
     c=Math.round(c*10)/10;
   }
@@ -342,10 +346,10 @@ $("cIn").addEventListener("keydown",function(e){if(e.key==="Enter")$("wSave").cl
 /* ---------- target ---------- */
 $("gSave").addEventListener("click",function(){
   var g={};
-  var tk=parseFloat(String($("gTgt").value).replace(",","."));
-  var sk=parseFloat(String($("gStart").value).replace(",","."));
-  var tc=parseFloat(String($("gcTgt").value).replace(",","."));
-  var sc=parseFloat(String($("gcStart").value).replace(",","."));
+  var tk=pnum($("gTgt").value);
+  var sk=pnum($("gStart").value);
+  var tc=pnum($("gcTgt").value);
+  var sc=pnum($("gcStart").value);
   var sd=$("gSd").value, td=$("gTd").value;
   if(!isFinite(tk)||tk<20||tk>400){$("gNote").textContent="Isi target berat (20–400 kg).";return}
   if(!td){$("gNote").textContent="Isi tanggal target.";return}
@@ -639,16 +643,16 @@ function render(){
     $("wNote").textContent=n?("Hari ini sudah "+n+" kali dicatat. Setiap simpan menambah catatan baru, tidak menimpa."):"Setiap kali menimbang, simpan lagi — semuanya tersimpan berikut jamnya.";
   if(!touchedG){
     if(goal){
-      if(isFinite(goal.startKg))$("gStart").value=goal.startKg;
-      if(isFinite(goal.targetKg))$("gTgt").value=goal.targetKg;
-      if(isFinite(goal.startCm))$("gcStart").value=goal.startCm;
-      if(isFinite(goal.targetCm))$("gcTgt").value=goal.targetCm;
+      if(isFinite(goal.startKg))$("gStart").value=vin(goal.startKg);
+      if(isFinite(goal.targetKg))$("gTgt").value=vin(goal.targetKg);
+      if(isFinite(goal.startCm))$("gcStart").value=vin(goal.startCm);
+      if(isFinite(goal.targetCm))$("gcTgt").value=vin(goal.targetCm);
       if(goal.startDate)$("gSd").value=goal.startDate;
       if(goal.targetDate)$("gTd").value=goal.targetDate;
     }else{
       $("gSd").value=all.length?all[0].at.slice(0,10):d;
-      if(all.length)$("gStart").value=all[0].kg;
-      var wc=withCm();if(wc.length)$("gcStart").value=wc[0].cm;
+      if(all.length)$("gStart").value=vin(all[0].kg);
+      var wc=withCm();if(wc.length)$("gcStart").value=vin(wc[0].cm);
     }
   }
   if(document.activeElement!==$("bkTxt"))$("bkTxt").value=backupText();
