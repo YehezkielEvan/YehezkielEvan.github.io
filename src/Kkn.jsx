@@ -12,16 +12,16 @@ const photo = (file, id, en) => ({
 
 const photos = [
   photo("bendung", ["Bendung yang kami bangun", "Dusun Kiarakoneng 1, Desa Talagasari, Subang"], ["The weir we built", "Kiarakoneng 1, Talagasari village, Subang"]),
-  photo("tim", ["Tim H2One", "Kelompok 2 KKN ITB 2026"], ["The H2One team", "Group 2, KKN ITB 2026"]),
+  photo("tim", ["Kelompok H2One", "Part of KKN ITB 2026"], ["The H2One group", "Part of KKN ITB 2026"]),
 ];
 
 const text = {
-  id: { title: "Air bersih untuk Kiarakoneng", role: "Ketua Tim Publikasi dan Media, Kelompok 2 KKN ITB 2026",
+  id: { title: "Air bersih untuk Kiarakoneng", group: "Kelompok H2One, part of KKN ITB 2026", role: "Ketua Tim Publikasi dan Media",
     body: "Kami mengoptimalkan sistem distribusi air bersih di Dusun Kiarakoneng 1, Desa Talagasari, Subang, dengan membangun:",
     built: ["Bak penampung sentral", "Bendung"],
     brand: "Saya memimpin tim publikasi dan media H2One, sekaligus merancang logonya. Lihat hasilnya di", logo: "Logo H2One", clip: "Mengecat logo di bendung",
     zoom: { fit: "Pas layar", in: "Perbesar", out: "Perkecil", prev: "Sebelumnya", next: "Berikutnya", original: "Buka gambar", close: "Tutup" } },
-  en: { title: "Clean water for Kiarakoneng", role: "Head of Publication and Media, Group 2, KKN ITB 2026 community service",
+  en: { title: "Clean water for Kiarakoneng", group: "H2One group, part of KKN ITB 2026", role: "Head of Publication and Media",
     body: "We improved the clean water distribution system in Kiarakoneng 1, Talagasari village, Subang, by building:",
     built: ["A central storage tank", "A weir"],
     brand: "I led H2One’s publication and media team and designed its logo. See the work at", logo: "H2One logo", clip: "Painting logos on the weir",
@@ -42,7 +42,7 @@ export default function Kkn({ lang }) {
         {tile(0)}
         <div className="kkn-text">
           <h2>{t.title}</h2>
-          <p className="org">{t.role}</p>
+          <p className="org">{t.group}<br />{t.role}</p>
           <p>{t.body}</p>
           <ul>{t.built.map((item) => <li key={item}>{item}</li>)}</ul>
           <div className="brand-row">
